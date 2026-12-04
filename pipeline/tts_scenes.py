@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Generate narration audio per scene with edge-tts and record durations."""
+"""Sentence-level narration: synth each sentence separately, concat with gaps, record timings."""
 import argparse
 import asyncio
+import hashlib
 import json
+import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -13,8 +16,24 @@ ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "video" / "assets" / "audio"
 EPISODE_DIR = ROOT / "data" / "episodes"
 
+GAP_SEC = 0.12
 
-def probe_duration(path: Path) -> float:
+
+def split_sentences(text: str) -> list[str]:
+    parts = re.split(r"(?<=[。！？!?；;])", text.strip())
+    merged: list[str] = []
+    for part in parts:
+        part = part.strip()
+        if not part:
+            continue
+        if merged and len(part) < 8:
+            merged[-1] += part
+        else:
+            merged.append(part)
+    return merged or [text.strip()]
+
+
+def probe(path: Path) -> float:
     out = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
         capture_output=True, text=True, check=True,
@@ -26,41 +45,108 @@ async def synth(text: str, voice: str, rate: str, out: Path) -> None:
     for attempt in range(3):
         try:
             await edge_tts.Communicate(text, voice, rate=rate).save(str(out))
-            if out.exists() and out.stat().st_size > 1000:
+            if out.exists() and out.stat().st_size > 800:
                 return
         except Exception as exc:
             print(f"[retry {attempt + 1}] {out.name}: {exc}", file=sys.stderr)
             await asyncio.sleep(1.5 * (attempt + 1))
-    raise RuntimeError(f"edge-tts failed for {out.name}")
+    raise RuntimeError(f"edge-tts failed: {text[:20]}")
+
+
+def silence(gap_file: Path) -> None:
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+         "-t", str(GAP_SEC), "-c:a", "libmp3lame", "-b:a", "64k", str(gap_file)],
+        check=True,
+    )
+
+
+def concat(parts: list[Path], out: Path, gap_file: Path) -> None:
+    if len(parts) == 1:
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(parts[0]), "-c:a", "libmp3lame", "-b:a", "128k", str(out)], check=True)
+        return
+    inputs = []
+    for i, part in enumerate(parts):
+        inputs += ["-i", str(part)]
+        if i < len(parts) - 1:
+            inputs += ["-i", str(gap_file)]
+    labels = "".join(f"[{i}:a]" for i in range(len(inputs) // 2))
+    subprocess.run(
+        ["ffmpeg", "-y", "-v", "error", *inputs, "-filter_complex",
+         f"{labels}concat=n={len(inputs) // 2}:v=0:a=1[out]", "-map", "[out]",
+         "-ar", "24000", "-ac", "1", "-c:a", "libmp3lame", "-b:a", "128k", str(out)],
+        check=True,
+    )
+
+
+async def build_scene(text: str, voice: str, rate: str, sid: str, date: str, tmp: Path) -> dict:
+    sentences = split_sentences(text)
+    files = []
+    durations = []
+    for i, sentence in enumerate(sentences):
+        path = tmp / f"{sid}-{i}.mp3"
+        await synth(sentence, voice, rate, path)
+        files.append(path)
+        durations.append(probe(path))
+
+    gap_file = tmp / "gap.mp3"
+    silence(gap_file)
+    out = AUDIO_DIR / f"{date}-{sid}.mp3"
+    concat(files, out, gap_file)
+
+    spans = []
+    cursor = 0.0
+    for sentence, dur in zip(sentences, durations):
+        spans.append({"text": sentence, "start": round(cursor, 3), "end": round(cursor + dur, 3)})
+        cursor += dur + GAP_SEC
+    return {
+        "file": f"assets/audio/{out.name}",
+        "duration": round(probe(out), 3),
+        "sentences": spans,
+    }
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
-    ap.add_argument("--voice", default="zh-CN-YunxiNeural")
-    ap.add_argument("--rate", default="+8%")
+    ap.add_argument("--voice", default=None)
+    ap.add_argument("--rate", default=None)
+    ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
-    episode = json.loads((EPISODE_DIR / f"{args.date}.json").read_text(encoding="utf-8"))
+    ep = json.loads((EPISODE_DIR / f"{args.date}.json").read_text(encoding="utf-8"))
+    scenes = [ep["intro"], *ep.get("stories", []), *ep.get("sections", []), ep["outro"]]
+    voice = args.voice or "zh-CN-YunxiNeural"
+    rate = args.rate or "+8%"
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+    tmp = AUDIO_DIR / f".tmp-{args.date}"
+    tmp.mkdir(exist_ok=True)
 
-    scenes = [episode["intro"], *episode["stories"], episode["outro"]]
-    manifest = {"date": args.date, "voice": args.voice, "rate": args.rate, "scenes": {}}
+    manifest_path = EPISODE_DIR / f"{args.date}.audio.json"
+    old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
+    old_scenes = old.get("scenes", {})
+    manifest = {"date": args.date, "voice": voice, "rate": rate, "gap": GAP_SEC, "scenes": {}}
 
     async def run():
         for scene in scenes:
             sid = scene["scene"]
-            out = AUDIO_DIR / f"{args.date}-{sid}.mp3"
-            await synth(scene["narration"], args.voice, args.rate, out)
-            manifest["scenes"][sid] = {
-                "file": f"assets/audio/{out.name}",
-                "duration": round(probe_duration(out), 3),
-                "text": scene["narration"],
-            }
-            print(f"{sid}: {manifest['scenes'][sid]['duration']:.2f}s")
+            digest = hashlib.sha1(f"{voice}|{rate}|{scene['narration']}".encode("utf-8")).hexdigest()
+            prev = old_scenes.get(sid, {})
+            audio_file = AUDIO_DIR / f"{args.date}-{sid}.mp3"
+            if not args.force and prev.get("hash") == digest and audio_file.exists():
+                manifest["scenes"][sid] = prev
+                print(f"{sid}: reused ({prev.get('duration', 0):.2f}s)")
+                continue
+            entry = await build_scene(scene["narration"], voice, rate, sid, args.date, tmp)
+            entry["hash"] = digest
+            manifest["scenes"][sid] = entry
+            print(f"{sid}: {entry['duration']:.2f}s / {len(entry['sentences'])} sentences")
 
-    asyncio.run(run())
-    manifest_path = EPISODE_DIR / f"{args.date}.audio.json"
+    try:
+        asyncio.run(run())
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     total = sum(s["duration"] for s in manifest["scenes"].values())
     print(f"narration total: {total:.1f}s -> {manifest_path}")

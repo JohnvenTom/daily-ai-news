@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+@font-face { font-family:"Fusion Pixel"; src:url("../fonts/fusion-pixel-zh-hans.woff2") format("woff2"); font-display:block; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1146px; height:717px; overflow:hidden; background:#0d0f26; color:#f4f1ff; font-family:"Fusion Pixel"; }
+#cover { position:relative; width:1146px; height:717px; overflow:hidden; }
+.chk { position:absolute; inset:0; background-image:repeating-linear-gradient(0deg,rgba(244,241,255,.04) 0 10px,transparent 10px 20px),repeating-linear-gradient(90deg,rgba(244,241,255,.03) 0 10px,transparent 10px 20px); }
+.ghost { position:absolute; right:-20px; top:-60px; font-size:340px; color:#ffd93d; opacity:.1; line-height:1; }
+.bar { position:absolute; left:-40px; right:-40px; bottom:84px; height:86px; background:#ffd93d; opacity:.16; transform:rotate(-3deg); }
+.top { position:absolute; top:40px; left:56px; right:56px; display:flex; justify-content:space-between; font-size:24px; color:#9d98c7; letter-spacing:.12em; }
+.top b { color:#ffd93d; font-weight:400; }
+h1 { position:absolute; left:56px; top:150px; display:flex; flex-direction:column; gap:14px; }
+.cv-line { font-size:72px; line-height:1.2; text-shadow:6px 6px 0 #050614; max-width:1030px; }
+.sub { position:absolute; left:56px; top:440px; display:flex; gap:14px; }
+.chip { background:#4de8ff; color:#050614; border:3px solid #050614; box-shadow:5px 5px 0 #050614; padding:8px 14px; font-size:22px; }
+.chip.p { background:#9d8cff; }
+.bottom { position:absolute; left:0; right:0; bottom:0; height:64px; background:#050614; border-top:3px solid #ffd93d; display:flex; align-items:center; padding:0 40px; font-size:22px; color:#9d98c7; letter-spacing:.14em; }
+.stars i { position:absolute; width:12px; height:12px; background:#ffd93d; opacity:.5; }
+</style>
+<script src="../vendor/gsap.min.js"></script>
+</head>
+<body>
+<div id="cover" data-composition-id="cover" data-width="1146" data-height="717" data-start="0" data-duration="0.2">
+  <div class="chk"></div><div class="ghost">AI</div>
+  <div class="stars">
+    <i style="left:120px;top:110px"></i><i style="left:980px;top:150px;width:18px;height:18px"></i>
+    <i style="left:880px;top:520px"></i><i style="left:420px;top:600px;width:16px;height:16px"></i>
+  </div>
+  <div class="bar"></div>
+  <div class="top"><span><b>PIXEL</b> AI DAILY</span><span>2026.12.04 · EP.012</span></div>
+  <h1><span class="cv-line">黄仁勋三小时听证芯片去向成焦</span><span class="cv-line">OpenAI 融资遇冷泡沫开</span></h1>
+  <div class="sub"><span class="chip">8 条要闻</span><span class="chip p">每天 19:00</span></div>
+  <div class="bottom">像素 AI 日报 · 三分钟看懂今天的 AI 世界</div>
+</div>
+<script>window.__timelines = window.__timelines || {}; window.__timelines["cover"] = gsap.timeline({ paused: true });</script>
+</body>
+</html>

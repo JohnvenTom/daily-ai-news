@@ -11,35 +11,36 @@ npm-debug.log*
 
 # HyperFrames
 video/renders/
-video/capture/
 video/.waveform-cache/
-.hyperframes/
 video/.hyperframes/
+video/.thumbnails/
 
-# Generated media
-video/assets/audio/
-
-# Generated composition (pipeline/build_video.py)
+# Generated composition and media
 video/index.html
+video/assets/audio/
+video/assets/images/
 
 # Pipeline outputs
 out/
 data/raw/
+data/bilibili/
 data/episodes/*.audio.json
+data/episodes/*.srt
+data/episodes/*.comment.txt
+
+# Runtime state
+data/history/
+data/reviews/
+data/mock/
+data/state.json
+data/jobs/
+secrets/
+config.local.yaml
+logs/
+.cache/
 
 # OS / editors
 .DS_Store
 Thumbs.db
 .vscode/
 .idea/
-
-# Runtime state
-data/history/
-data/reviews/
-data/mock/
-secrets/
-config.local.yaml
-data/state.json
-logs/
-.cache/
-data/jobs/

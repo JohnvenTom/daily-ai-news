@@ -10,6 +10,7 @@ from pathlib import Path
 
 import feedparser
 import requests
+from urllib.parse import urljoin
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW_DIR = ROOT / "data" / "raw"
@@ -42,6 +43,26 @@ AI_KEYWORDS = re.compile(
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) PixelAIDaily/1.0"
 
 
+def extract_image(entry, link: str, html_text: str) -> str:
+    for key in ("media_content", "media_thumbnail"):
+        for media in entry.get(key, []) or []:
+            url = media.get("url")
+            if url:
+                return urljoin(link, url)
+    for enc in entry.get("enclosures", []) or []:
+        url = enc.get("href") or enc.get("url")
+        mime = enc.get("type", "")
+        if url and ("image" in mime or not mime):
+            return urljoin(link, url)
+    for item in entry.get("links", []) or []:
+        if item.get("rel") == "enclosure":
+            url = item.get("href")
+            if url and "image" in item.get("type", ""):
+                return urljoin(link, url)
+    m = re.search(r"""<img[^>]+src=["']([^"']+)""", html_text or "", re.IGNORECASE)
+    return urljoin(link, m.group(1)) if m else ""
+
+
 def clean_html(text: str) -> str:
     text = re.sub(r"<[^>]+>", " ", text or "")
     text = re.sub(r"&[a-z]+;", " ", text)
@@ -67,17 +88,21 @@ def fetch_one(name_url_cat, limit=20):
     items = []
     for entry in feed.entries[:limit]:
         title = clean_html(entry.get("title", ""))
-        summary = clean_html(entry.get("summary", entry.get("description", "")))
+        raw_summary = entry.get("summary", entry.get("description", ""))
+        summary = clean_html(raw_summary)
+        link = entry.get("link", "")
+        image = extract_image(entry, link, raw_summary)
         if not title:
             continue
         items.append(
             {
                 "title": title,
-                "link": entry.get("link", ""),
+                "link": link,
                 "summary": summary[:600],
                 "published": parse_date(entry),
                 "source": name,
                 "category": category,
+                "image": image,
             }
         )
     return items

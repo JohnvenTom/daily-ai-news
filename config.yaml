@@ -1,0 +1,47 @@
+# 像素 AI 日报 — 运行配置（密钥走环境变量，不写在这里）
+
+llm:
+  # 默认 provider：zhipu / gemini / openai / mock
+  default: zhipu
+  providers:
+    zhipu:
+      kind: openai
+      base_url: https://open.bigmodel.cn/api/paas/v4
+      api_key_env: ZHIPU_API_KEY
+      filter_model: glm-4-flash
+      writer_model: glm-4-plus
+    gemini:
+      kind: gemini
+      api_key_env: GEMINI_API_KEY
+      filter_model: gemini-2.5-flash
+      writer_model: gemini-2.5-pro
+    openai:
+      kind: openai
+      base_url_env: OPENAI_BASE_URL
+      api_key_env: OPENAI_API_KEY
+      filter_model: gpt-4.1-mini
+      writer_model: gpt-4.1
+    mock:
+      kind: mock
+      dir: data/mock
+
+content:
+  fetch_hours: 36
+  max_stories: 200
+  history_days: 14
+  score_batch_size: 18
+  max_candidates_for_review: 200
+  categories: [模型, 产品, 开源, 商业, 安全, 研究, 资本, 工业, 医疗, 芯片]
+
+video:
+  voice: zh-CN-YunxiNeural
+  rate: "+8%"
+  fps: 30
+  bgm_volume: 0.1
+
+publish:
+  bilibili:
+    tid: 188
+    copyright: 1
+    no_reprint: 1
+    tags: [AI, 人工智能, 大模型, AI日报, 科技]
