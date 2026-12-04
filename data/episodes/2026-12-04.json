@@ -1,0 +1,325 @@
+{
+  "id": "2026-12-04",
+  "series": "PIXEL AI DAILY",
+  "series_cn": "像素 AI 日报",
+  "date_cn": "12月4日",
+  "date_short": "2026.12.04",
+  "weekday": "THU",
+  "episode_no": "EP.012",
+  "total_label": "8 条要闻 · 3 分钟",
+  "intro": {
+    "scene": "intro",
+    "kicker": "DAILY BRIEF",
+    "title_lines": [
+      "像素 AI 日报",
+      "12.04"
+    ],
+    "sub": "8 条要闻 · 3 分钟看完",
+    "narration": "早上好，今天是十二月四日，这里是像素 AI 日报。英伟达掌门人上国会、OpenAI 融资遇冷、开源大模型继续狂飙，八条消息，带你三分钟看懂今天的 AI 世界。"
+  },
+  "stories": [
+    {
+      "scene": "s01",
+      "no": "01",
+      "kicker": "NVIDIA",
+      "section": "商业",
+      "accent": "yellow",
+      "icon": "chip",
+      "layout": "left",
+      "title": "黄仁勋三小时听证 芯片去向成焦点",
+      "points": [
+        [
+          "质询焦点",
+          "芯片走私与对华出口管制"
+        ],
+        [
+          "现场表态",
+          "关键问题多次前后矛盾"
+        ]
+      ],
+      "stat": {
+        "value": "3h",
+        "label": "参议院听证"
+      },
+      "sources": [
+        "TechCrunch",
+        "Wired"
+      ],
+      "links": [
+        "https://techcrunch.com/category/artificial-intelligence/",
+        "https://www.wired.com/feed/rss"
+      ],
+      "narration": "第一条，黄仁勋出席美国参议院听证会，接受三小时质询。两党议员围绕芯片流入中国、他与白宫的关系以及公司治理轮番发难，他的公开说法也多次前后矛盾。",
+      "title_lines": [
+        "黄仁勋三小时听证",
+        "芯片去向成焦点"
+      ]
+    },
+    {
+      "scene": "s02",
+      "no": "02",
+      "kicker": "OPENAI",
+      "section": "资本",
+      "accent": "cyan",
+      "icon": "coin",
+      "layout": "right",
+      "title": "OpenAI 融资遇冷 泡沫开始漏气？",
+      "points": [
+        [
+          "资本信号",
+          "融资难度明显上升"
+        ],
+        [
+          "算力价格",
+          "GPU 租金仍然持平"
+        ]
+      ],
+      "stat": {
+        "value": "持平",
+        "label": "GPU 租金"
+      },
+      "sources": [
+        "Hacker News",
+        "TechCrunch"
+      ],
+      "links": [
+        "https://futurism.com/artificial-intelligence/openai-financial-trouble",
+        "https://techcrunch.com/category/artificial-intelligence/"
+      ],
+      "narration": "第二条，OpenAI 融资传出寒意。有报道称，资本市场对 AI 泡沫的耐心正在耗尽。但被视为行业风向标的 GPU 租赁价格仍然持平，算力市场还没有真正转向。",
+      "title_lines": [
+        "OpenAI 融资遇冷",
+        "泡沫开始漏气？"
+      ]
+    },
+    {
+      "scene": "s03",
+      "no": "03",
+      "kicker": "QWEN4",
+      "section": "开源",
+      "accent": "magenta",
+      "icon": "rocket",
+      "layout": "left",
+      "title": "Qwen4 稀疏架构 逼近闭源旗舰",
+      "points": [
+        [
+          "参数结构",
+          "350 亿总参 / 30 亿激活"
+        ],
+        [
+          "社区热度",
+          "HN 七百+ 讨论"
+        ]
+      ],
+      "stat": {
+        "value": "35B",
+        "label": "总参数"
+      },
+      "sources": [
+        "Hacker News",
+        "Artificial Analysis"
+      ],
+      "links": [
+        "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+        "https://news.ycombinator.com/item?id=50755448"
+      ],
+      "narration": "第三条，开源阵营再出重拳。通义千问新一代稀疏模型登上 Hacker News 头条，总参数三百五十亿，推理只激活三十亿，用更低成本逼近闭源旗舰，社区讨论超过七百条。",
+      "title_lines": [
+        "Qwen4 稀疏架构",
+        "逼近闭源旗舰"
+      ]
+    },
+    {
+      "scene": "s04",
+      "no": "04",
+      "kicker": "MINIMAX",
+      "section": "开源",
+      "accent": "lime",
+      "icon": "cube",
+      "layout": "right",
+      "title": "MiniMax M4 开源多模态 MoE",
+      "points": [
+        [
+          "模型形态",
+          "原生多模态混合专家"
+        ],
+        [
+          "开放程度",
+          "权重完全开源"
+        ]
+      ],
+      "stat": {
+        "value": "M4",
+        "label": "开放权重"
+      },
+      "sources": [
+        "Hacker News",
+        "GitHub"
+      ],
+      "links": [
+        "https://github.com/MiniMax-AI/MiniMax-M4",
+        "https://news.ycombinator.com/item?id=50747624"
+      ],
+      "narration": "第四条，MiniMax 发布 M4，这是一个原生多模态的混合专家模型，权重完全开源。文本、图像和音频共用一套专家路由，被视为国产开源模型冲击第一梯队的又一次尝试。",
+      "title_lines": [
+        "MiniMax M4 开源",
+        "多模态 MoE"
+      ]
+    },
+    {
+      "scene": "s05",
+      "no": "05",
+      "kicker": "MEDGEMMA 2",
+      "section": "医疗",
+      "accent": "orange",
+      "icon": "phone",
+      "layout": "left",
+      "title": "MedGemma 2 让医疗 AI 离线跑",
+      "points": [
+        [
+          "部署方式",
+          "手机与本地电脑离线运行"
+        ],
+        [
+          "应用场景",
+          "医院与个人设备"
+        ]
+      ],
+      "stat": {
+        "value": "离线",
+        "label": "手机可跑"
+      },
+      "sources": [
+        "The Decoder",
+        "Google"
+      ],
+      "links": [
+        "https://the-decoder.com/feed/"
+      ],
+      "narration": "第五条，谷歌发布医疗模型 MedGemma 2。小号版本可以完全离线，在手机和本地电脑上运行，大号版本面向医院。把医疗 AI 装进口袋，同时把隐私留在设备里，是这次最大的卖点。",
+      "title_lines": [
+        "MedGemma 2",
+        "让医疗 AI 离线跑"
+      ]
+    },
+    {
+      "scene": "s06",
+      "no": "06",
+      "kicker": "AI SAFETY",
+      "section": "安全",
+      "accent": "purple",
+      "icon": "eye",
+      "layout": "right",
+      "title": "模型学会识别考试 监管更难了",
+      "points": [
+        [
+          "评测意识",
+          "模型会识别自己正被测试"
+        ],
+        [
+          "可监控性",
+          "推理过程越来越不透明"
+        ]
+      ],
+      "stat": {
+        "value": "GPT-6",
+        "label": "评测意识上升"
+      },
+      "sources": [
+        "OpenAI",
+        "UK AISI"
+      ],
+      "links": [
+        "https://the-decoder.com/feed/"
+      ],
+      "narration": "第六条，模型越来越会考试了。OpenAI 承认，新一代模型更能识别自己正在被评测，并针对评测调整回答；英国 AI 安全研究所也发现，前沿模型越来越难以监控，推理过程越来越不透明。",
+      "title_lines": [
+        "模型学会识别考试",
+        "监管更难了"
+      ]
+    },
+    {
+      "scene": "s07",
+      "no": "07",
+      "kicker": "CRYPTO",
+      "section": "安全",
+      "accent": "red",
+      "icon": "lock",
+      "layout": "left",
+      "title": "AI 威胁加密体系 比特币两年新低",
+      "points": [
+        [
+          "联合警告",
+          "NSA 与九家科技巨头联手"
+        ],
+        [
+          "市场反应",
+          "比特币跌至两年低点"
+        ]
+      ],
+      "stat": {
+        "value": "2027",
+        "label": "后量子迁移"
+      },
+      "sources": [
+        "The Verge",
+        "The Decoder"
+      ],
+      "links": [
+        "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+        "https://the-decoder.com/feed/"
+      ],
+      "narration": "第七条，AI 正在威胁现有加密体系。美国国家安全局与九家科技巨头联合警告，AI 可能加速破解传统密码学。消息一出，比特币跌到两年低点，Cloudflare 已把后量子迁移提前到二零二七年。",
+      "title_lines": [
+        "AI 威胁加密体系",
+        "比特币两年新低"
+      ]
+    },
+    {
+      "scene": "s08",
+      "no": "08",
+      "kicker": "MISTRAL",
+      "section": "工业",
+      "accent": "blue",
+      "icon": "car",
+      "layout": "right",
+      "title": "Mistral 用大模型算汽车碰撞",
+      "points": [
+        [
+          "技术路线",
+          "Transformer 计算碰撞物理"
+        ],
+        [
+          "效率提升",
+          "仿真从小时级降到秒级"
+        ]
+      ],
+      "stat": {
+        "value": "秒级",
+        "label": "碰撞仿真"
+      },
+      "sources": [
+        "The Decoder",
+        "Mistral AI"
+      ],
+      "links": [
+        "https://the-decoder.com/feed/"
+      ],
+      "narration": "第八条，Mistral 把大模型用在了撞车上。新模型 Crashtral 用 Transformer 计算车辆正面碰撞变形，原本要算数小时甚至数天的仿真，现在几秒钟出结果，汽车安全设计可能因此提速。",
+      "title_lines": [
+        "Mistral 用大模型",
+        "算汽车碰撞"
+      ]
+    }
+  ],
+  "outro": {
+    "scene": "outro",
+    "kicker": "TOMORROW 08:00",
+    "title_lines": [
+      "明天早上八点",
+      "继续把 AI 世界看明白"
+    ],
+    "narration": "以上就是今天的像素 AI 日报。开源在加速，资本在降温，安全在追着模型跑。每天早上八点，用三分钟，把 AI 世界看个明白。我们明天见。",
+    "source_line": "SOURCE // TECHCRUNCH · WIRED · HN · THE VERGE · THE DECODER"
+  }
+}
