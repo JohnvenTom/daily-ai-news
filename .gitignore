@@ -32,3 +32,14 @@ data/episodes/*.audio.json
 Thumbs.db
 .vscode/
 .idea/
+
+# Runtime state
+data/history/
+data/reviews/
+data/mock/
+secrets/
+config.local.yaml
+data/state.json
+logs/
+.cache/
+data/jobs/
