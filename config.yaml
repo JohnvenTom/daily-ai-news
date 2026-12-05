@@ -34,7 +34,7 @@ content:
   categories: [模型, 产品, 开源, 商业, 安全, 研究, 资本, 工业, 医疗, 芯片]
 
 video:
-  voice: zh-CN-YunxiNeural
+  voice: zh-CN-XiaoxiaoNeural
   voice_en: en-US-AriaNeural
   rate: "+8%"
   fps: 30

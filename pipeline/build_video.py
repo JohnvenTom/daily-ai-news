@@ -157,11 +157,26 @@ def layout_visual(scene: dict, accent: str) -> str:
       </div>'''
 
 
+HEADLINE_BASE = {"text": 104, "image": 84, "quote": 88}
+HEADLINE_AVAT = 880
+
+
+def headline_font(lines: list[str], layout: str) -> int:
+    base = HEADLINE_BASE.get(layout, 92)
+    maxw = max((sum(1.0 if "一" <= c <= "鿿" else 0.55 for c in line) for line in lines), default=0.0)
+    if not maxw or maxw * base <= HEADLINE_AVAT:
+        return base
+    size = max(56, int(HEADLINE_AVAT / maxw))
+    print(f"[warn] headline overflow {maxw:.1f}u -> {size}px: {lines[0][:20]}")
+    return size
+
+
 def story_scene(scene: dict, accent: str, sentences: list[dict], seed: int) -> str:
     sid = "sc-" + scene["scene"]
     layout = scene.get("layout", "text")
     flip = " flip" if seed % 2 == 0 else ""
     title_lines = scene.get("title_lines") or [scene.get("title", "")]
+    font_px = headline_font(title_lines, layout)
     headline = "".join(f'<span class="hl-line">{esc(line)}</span>' for line in title_lines)
     pts = "".join(f"<li><span><b>{esc(a)}</b> \u00b7 {esc(b)}</span></li>" for a, b in scene["points"])
     follow = '<span class="follow">跟进</span>' if scene.get("history_update") else ""
@@ -187,7 +202,7 @@ def story_scene(scene: dict, accent: str, sentences: list[dict], seed: int) -> s
   <div class="frame">
     <div class="col-text">
       <div class="meta-row">{meta}</div>
-      <h2 class="headline">{headline}</h2>
+      <h2 class="headline" style="font-size:{font_px}px">{headline}</h2>
       <ul class="points">{pts}</ul>
       {source}
     </div>
@@ -219,6 +234,23 @@ def intro_scene(ep: dict, minutes: int, sentences: list[dict]) -> str:
         f'<span class="sub-dim">{esc(ep["date_short"].replace(".", " / "))}</span>'
     )
     bars = "".join(f'<i class="bar reel" style="background:{c}"></i>' for c in BLIND_COLORS)
+    highlights = (intro.get("highlights") or [])[:3]
+    if highlights:
+        cards = "".join(
+            f'<div class="top3-card" style="--a:{BLIND_COLORS[i % len(BLIND_COLORS)]}">'
+            f'<span class="top3-cat">{esc(h.get("category", ""))}</span>'
+            f'<span class="top3-title">{esc(h.get("title", ""))}</span></div>'
+            for i, h in enumerate(highlights)
+        )
+        right_html = (
+            f'<div class="intro-right"><div class="top3">{cards}</div>'
+            f'<div class="robot small">{svg_icon("robot", "#ffd93d")}</div></div>'
+        )
+    else:
+        right_html = (
+            f'<div class="intro-right"><div class="robot">{svg_icon("robot", "#ffd93d")}</div>'
+            f'<div class="bars">{bars}</div></div>'
+        )
     return f"""
 <section class="scene" id="sc-intro" style="--a:#ffd93d">
   <div class="bg-check" data-layout-ignore></div>
@@ -234,10 +266,7 @@ def intro_scene(ep: dict, minutes: int, sentences: list[dict]) -> str:
       <h1 class="intro-title">{title_html}</h1>
       <div class="intro-sub">{sub_boxes}</div>
     </div>
-    <div class="intro-right">
-      <div class="robot">{svg_icon("robot", "#ffd93d")}</div>
-      <div class="bars">{bars}</div>
-    </div>
+    {right_html}
   </div>
   {caps_html("intro", sentences)}
 </section>
@@ -399,7 +428,7 @@ def build(ep: dict, audio_manifest: dict, cfg: dict):
     comments = []
     for scene in [ep["intro"], *ep["stories"], ep["outro"]]:
         sid = scene["scene"]
-        label = " ".join(scene.get("title_lines", [])) or scene.get("kicker", "")
+        label = scene.get("title") or " ".join(scene.get("title_lines", [])) or scene.get("kicker", "")
         comments.append(f"{mmss(timing['swap'][sid])} {label}")
 
     cover = build_cover(ep, timing)
@@ -684,7 +713,19 @@ TEMPLATE = r"""<!doctype html>
       }
       .sub-box:nth-child(2) { background: #a8ff5b; }
       .sub-dim { font-size: 26px; color: var(--dim); letter-spacing: 0.16em; margin-left: 10px; }
-      .intro-right { flex: 0.75; display: flex; flex-direction: column; align-items: center; gap: 40px; }
+      .intro-right { flex: 0.75; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+      .top3 { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+      .top3-card {
+        display: flex; gap: 14px; align-items: flex-start;
+        background: rgba(13, 15, 38, 0.72); border: 4px solid var(--outline);
+        box-shadow: 6px 6px 0 var(--outline); padding: 14px 16px;
+      }
+      .top3-cat {
+        flex: 0 0 auto; font-size: 20px; line-height: 1; padding: 8px 10px;
+        background: var(--a); color: var(--outline); border: 3px solid var(--outline);
+      }
+      .top3-title { font-size: 24px; line-height: 1.35; color: var(--ink); }
+      .robot.small svg { width: 140px; height: 140px; }
       .robot svg { width: 300px; height: 300px; image-rendering: pixelated; }
       .bars-legend { display: flex; flex-direction: column; gap: 14px; }
       .bar.reel { display: block; width: 300px; height: 26px; transform-origin: left center; }
@@ -797,6 +838,7 @@ TEMPLATE = r"""<!doctype html>
         tl.fromTo("#sc-intro .intro-char", { opacity: 0, y: 80, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "steps(6)", stagger: 0.05 }, S + 0.25);
         tl.fromTo("#sc-intro .intro-date", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.5, ease: "power4.out" }, S + 0.5);
         tl.fromTo("#sc-intro .intro-sub > *", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.3, ease: "steps(3)", stagger: 0.09 }, S + 0.7);
+        tl.fromTo("#sc-intro .top3-card", { opacity: 0, x: 42 }, { opacity: 1, x: 0, duration: 0.36, ease: "steps(4)", stagger: 0.12 }, S + 0.9);
         tl.fromTo("#sc-intro .robot svg", { scale: 0, rotation: -10 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(1.5)" }, S + 0.55);
         tl.fromTo("#sc-intro .bar", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "steps(5)", stagger: 0.08 }, S + 0.4);
         tl.to("#sc-intro .ghost-word", { y: -20, duration: 3.4, repeat: 3, yoyo: true, ease: "sine.inOut" }, S + 0.4);

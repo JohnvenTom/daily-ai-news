@@ -1,0 +1,529 @@
+{
+  "id": "2026-12-05",
+  "series": "PIXEL AI DAILY",
+  "series_cn": "像素 AI 日报",
+  "date_cn": "12月5日",
+  "date_short": "2026.12.05",
+  "weekday": "SAT",
+  "episode_no": "EP.013",
+  "intro": {
+    "scene": "intro",
+    "kicker": "DAILY BRIEF",
+    "title_lines": [
+      "像素 AI 日报",
+      "12.05"
+    ],
+    "narration": "晚上好，今天是12月5日，这里是像素 AI 日报。本期共 10 条要闻。先看三条重点：Anthropic 与 OpenAI 罕见合作，研究模型何时“变得过强”；英伟达 SEC 文件自曝“高层基调”问题，黄仁勋听证风波升级；MiniMax M4 追平 Kimi K3.1 Pro，任务成本砍半。下面逐条展开。",
+    "highlights": [
+      {
+        "category": "安全",
+        "title": "Anthropic 与 OpenAI 罕见合作，研究模型何时“变得过强”",
+        "cid": "c01"
+      },
+      {
+        "category": "芯片",
+        "title": "英伟达 SEC 文件自曝“高层基调”问题，黄仁勋听证风波升级",
+        "cid": "c02"
+      },
+      {
+        "category": "模型",
+        "title": "MiniMax M4 追平 Kimi K3.1 Pro，任务成本砍半",
+        "cid": "c03"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "scene": "s01",
+      "no": "01",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/rival-ai-labs-anthropic-and-openai-are-working-together-to-figure-out-when-new-models-become-too-powerful-too-fast/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-15c3029c1a",
+      "event_key": "Rival AI labs Anthropic and OpenAI are working together to figure out when new models become too powerful too fast",
+      "title_lines": [
+        "Anthropic 与 OpenAI",
+        "罕见合作，研究模",
+        "型何时“变得过强”"
+      ],
+      "title": "Anthropic 与 OpenAI 罕见合作，研究模型何时“变得过强”",
+      "points": [
+        [
+          "要点",
+          "两家竞争对手正罕见地联手"
+        ],
+        [
+          "进展",
+          "研究如何界定模型能力增长过快、风险过高的临界点"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "两家竞争对手正罕见地联手，研究如何界定模型能力增长过快、风险过高的临界点。Anthropic 跟随 OpenAI 公开了内部预训练损失曲线，但强调单一指标无法反映整体进展。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/anthropic_openai-2.png",
+      "image": "",
+      "icon": "lock",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s02",
+      "no": "02",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "link": "https://techcrunch.com/2026/12/04/in-new-sec-filing-nvidia-faults-its-own-bosses-as-huang-probe-continues/"
+        },
+        {
+          "name": "TechCrunch AI",
+          "link": "https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/"
+        },
+        {
+          "name": "The Verge AI",
+          "link": "https://www.theverge.com/policy/1050553/trump-jensen-huang-testimony-babe-ruth"
+        },
+        {
+          "name": "Wired",
+          "link": "https://www.wired.com/story/jensen-huangs-testimony-was-an-embarrassment/"
+        }
+      ],
+      "source_count": 4,
+      "history_update": true,
+      "event_id": "2026-12-04-122dfd7db7",
+      "event_key": "In new SEC filing, Nvidia faults its own bosses as Huang probe continues",
+      "title_lines": [
+        "英伟达 SEC 文件自曝",
+        "“高层基调”问题，",
+        "黄仁勋听证风波升级"
+      ],
+      "title": "英伟达 SEC 文件自曝“高层基调”问题，黄仁勋听证风波升级",
+      "points": [
+        [
+          "要点",
+          "英伟达在 SEC 文件中把季报延迟归咎于“高层基调”问题"
+        ]
+      ],
+      "kicker": "CHIP",
+      "section": "芯片",
+      "narration": "英伟达在 SEC 文件中把季报延迟归咎于“高层基调”问题；黄仁勋为期两天的参议院听证未能平息芯片走私调查，反而让风波扩大。特朗普则称听证后“没有发现犯罪行为”。",
+      "layout": "data",
+      "stat": {
+        "value": "2 天",
+        "label": "参议院听证",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "chip",
+      "accent": "cyan"
+    },
+    {
+      "scene": "s03",
+      "no": "03",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/minimax-m4-ties-kimi-k3-1-pro-as-the-top-open-chinese-ai-model-while-cutting-task-costs-by-more-than-half/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-30175f1c23",
+      "event_key": "Minimax M4 ties Kimi K3.1 Pro as the top open Chinese AI model while cutting task costs by more than half",
+      "title_lines": [
+        "MiniMax M4 追平",
+        "Kimi K3.1 Pro，",
+        "任务成本砍半"
+      ],
+      "title": "MiniMax M4 追平 Kimi K3.1 Pro，任务成本砍半",
+      "points": [
+        [
+          "要点",
+          "MiniMax 发布文本与图像模型 M4"
+        ]
+      ],
+      "kicker": "MODEL",
+      "section": "模型",
+      "narration": "MiniMax 发布文本与图像模型 M4，基准测试追平 Kimi K3.1 Pro，任务成本不到一半，并可在华为芯片上运行。",
+      "layout": "data",
+      "stat": {
+        "value": ">50%",
+        "label": "任务成本降幅",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/minimax_m4.png",
+      "image": "",
+      "icon": "cube",
+      "accent": "magenta"
+    },
+    {
+      "scene": "s04",
+      "no": "04",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/openais-latest-ai-models-can-now-break-into-a-complex-simulated-network-without-any-human-help/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-9bb207f762",
+      "event_key": "OpenAI's latest AI models can now break into a complex simulated network without any human help",
+      "title_lines": [
+        "OpenAI GPT-6",
+        "Astra 无人协助攻",
+        "破高难度模拟网络"
+      ],
+      "title": "OpenAI GPT-6 Astra 无人协助攻破高难度模拟网络",
+      "points": [
+        [
+          "要点",
+          "英国 AI 安全研究所耗时五个月搭建其最难的模拟网络"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "英国 AI 安全研究所耗时五个月搭建其最难的模拟网络，OpenAI GPT-6 Astra 与 GPT-6.2 Astra 均在无人协助下首次突破。GPT-6.2 Astra 12 次全部成功，最快约 5 小时、成本约 50 美元。",
+      "layout": "data",
+      "stat": {
+        "value": "12/12",
+        "label": "GPT-6.2 Astra 成功率",
+        "bars": [
+          {
+            "label": "GPT-6.2 Astra",
+            "pct": 100,
+            "value": "12/12"
+          },
+          {
+            "label": "GPT-5.6 Sol",
+            "pct": 2,
+            "value": "0/12"
+          }
+        ]
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/gpt_aisi.png",
+      "image": "",
+      "icon": "lock",
+      "accent": "lime"
+    },
+    {
+      "scene": "s05",
+      "no": "05",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/alibabas-qwen3-8-27b-becomes-hugging-faces-most-liked-model/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-d4357bd292",
+      "event_key": "Alibaba’s Qwen3.8-27B becomes Hugging Face’s most-liked model",
+      "title_lines": [
+        "阿里 Qwen3.8-27B",
+        "登顶 Hugging",
+        "Face 最受欢迎模型"
+      ],
+      "title": "阿里 Qwen3.8-27B 登顶 Hugging Face 最受欢迎模型",
+      "points": [
+        [
+          "要点",
+          "Hugging Face 秋季报告显示"
+        ]
+      ],
+      "kicker": "OPEN SOURCE",
+      "section": "开源",
+      "narration": "Hugging Face 秋季报告显示，开源模型在基准上落后闭源 2–5 个月；平台最受欢迎的前五模型中已有三个来自中国，阿里 Qwen3.8-27B 排名第一。编码智能体贡献了 9 月新增仓库的七分之一。",
+      "layout": "data",
+      "stat": {
+        "value": "No.1",
+        "label": "Hugging Face 最受欢迎模型",
+        "bars": [
+          {
+            "label": "中国模型占 Top5",
+            "pct": 60,
+            "value": "3/5"
+          }
+        ]
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/09/hugging_face_blue.png",
+      "image": "",
+      "icon": "rocket",
+      "accent": "orange"
+    },
+    {
+      "scene": "s06",
+      "no": "06",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/539.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-863902f4a1",
+      "event_key": "业界唯一：英特尔宣布 9 倍光罩尺寸 AI 芯片封装启动生产，120×120 毫米",
+      "title_lines": [
+        "英特尔启动 9 倍光",
+        "罩 AI 芯片封装量",
+        "产，120×120 毫米"
+      ],
+      "title": "英特尔启动 9 倍光罩 AI 芯片封装量产，120×120 毫米",
+      "points": [
+        [
+          "要点",
+          "称是该规格下唯一具备量产能力的厂商"
+        ]
+      ],
+      "kicker": "CHIP",
+      "section": "芯片",
+      "narration": "英特尔启动约 120×120 毫米、9 倍光罩尺寸的超大型 AI 芯片封装初期量产，称是该规格下唯一具备量产能力的厂商。公司还在开发 240×240 毫米、超过 40 倍光罩的下一代方案。",
+      "layout": "data",
+      "stat": {
+        "value": "9×",
+        "label": "光罩尺寸封装",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/2c1cd171-3f9c-4a7f-9760-d2d67ce29b47.jpg?x-bce-process=image/format,f_auto",
+      "image": "",
+      "icon": "chip",
+      "accent": "purple"
+    },
+    {
+      "scene": "s07",
+      "no": "07",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/anthropic-refuses-to-give-the-uk-parliament-an-unredacted-metr-safety-report/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-3b1a27a05d",
+      "event_key": "Anthropic refuses to give the UK Parliament an unredacted METR safety report",
+      "title_lines": [
+        "Anthropic 拒绝向",
+        "英国议会提交未删",
+        "减 METR 安全报告"
+      ],
+      "title": "Anthropic 拒绝向英国议会提交未删减 METR 安全报告",
+      "points": [
+        [
+          "要点",
+          "理由是涉及可能利好竞争对手的商业机密"
+        ],
+        [
+          "进展",
+          "委员会主席 Liam Byrne 要求以保密方式重新提交"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "Anthropic 拒绝向英国议会提交未经删减的 METR AI 加速安全报告，理由是涉及可能利好竞争对手的商业机密。委员会主席 Liam Byrne 要求以保密方式重新提交，并称这场争议说明需要新的 AI 安全立法。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/07/anthropic_logoreihe.png",
+      "image": "",
+      "icon": "lock",
+      "accent": "red"
+    },
+    {
+      "scene": "s08",
+      "no": "08",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/528.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-bb3adb3578",
+      "event_key": "首位破解苹果 iPhone 的传奇黑客乔治 · 霍兹自认编程能力不如 AI：190 天前还曾断言“智能体不会编程”，称 DeepSeek 梁文锋将成为这个时代的英雄",
+      "title_lines": [
+        "传奇黑客 geohot",
+        "承认编程能力",
+        "已被 AI 超越"
+      ],
+      "title": "传奇黑客 geohot 承认编程能力已被 AI 超越",
+      "points": [
+        [
+          "要点",
+          "传奇黑客 George Hotz 发文《AI 现在比我更聪明了》"
+        ]
+      ],
+      "kicker": "RESEARCH",
+      "section": "研究",
+      "narration": "传奇黑客 George Hotz 发文《AI 现在比我更聪明了》，承认 AI 在代码、GPU 内核和服务器构建上已超过自己。半年前他还断言智能体不会编程。",
+      "layout": "quote",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "AI 现在比我更聪明了",
+        "who": "George Hotz（geohot）"
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/fd006764-0f7b-403d-a073-198add126315.jpg",
+      "image": "",
+      "icon": "eye",
+      "accent": "blue"
+    },
+    {
+      "scene": "s09",
+      "no": "09",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/527.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-1471178fff",
+      "event_key": "抖音生活服务发布 AIGC 创作新规：严禁利用 AI 虚构门店排队、拥挤、抢购等火爆假象",
+      "title_lines": [
+        "抖音新规：严禁",
+        "用 AI 虚构门店",
+        "排队、拥挤、抢购"
+      ],
+      "title": "抖音新规：严禁用 AI 虚构门店排队、拥挤、抢购",
+      "points": [
+        [
+          "要点",
+          "抖音生活服务更新 AIGC 创作规范"
+        ],
+        [
+          "进展",
+          "要求显著标注“内容由 AI 生成”"
+        ]
+      ],
+      "kicker": "PRODUCT",
+      "section": "产品",
+      "narration": "抖音生活服务更新 AIGC 创作规范，要求显著标注“内容由 AI 生成”，并严禁用 AI 虚构门店排队、拥挤、抢购等火爆假象。餐饮、住宿、医美等带货场景还须使用真实素材。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/22c2a443-7c22-49c5-908a-7600d212e4a9.png",
+      "image": "",
+      "icon": "phone",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s10",
+      "no": "10",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/eu-and-eight-major-corporations-launch-chip-and-industrial-ai-push-to-catch-up-with-the-us-and-china/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-05-96a05fc46b",
+      "event_key": "EU and eight major corporations launch chip and industrial AI push to catch up with the US and China",
+      "title_lines": [
+        "欧盟联合八家企",
+        "业启动芯片与工",
+        "业 AI 计划"
+      ],
+      "title": "欧盟联合八家企业启动芯片与工业 AI 计划",
+      "points": [
+        [
+          "要点",
+          "其中一家行业资助的芯片制造商预计 2028 年推出首批设计"
+        ]
+      ],
+      "kicker": "INDUSTRY",
+      "section": "工业",
+      "narration": "欧盟在巴黎科技峰会上联合 ASML、SAP、西门子、Mistral 等八家企业启动 8 个芯片与工业 AI 项目，其中一家行业资助的芯片制造商预计 2028 年推出首批设计。",
+      "layout": "data",
+      "stat": {
+        "value": "8",
+        "label": "芯片与工业 AI 项目",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/eu_ai_summit.png",
+      "image": "",
+      "icon": "car",
+      "accent": "cyan"
+    }
+  ],
+  "outro": {
+    "scene": "outro",
+    "kicker": "TOMORROW 19:00",
+    "title_lines": [
+      "明晚七点",
+      "继续把 AI 世界看明白"
+    ],
+    "narration": "以上就是今天的像素 AI 日报。开源、资本与安全仍在快速变化。明晚七点，继续把 AI 世界看明白。",
+    "source_line": "SOURCE // IT之家 · TechCrunch AI · The Decoder · The Verge AI · Wired"
+  },
+  "publish": {
+    "title": "AI日报 12月5日｜Anthropic 与 OpenAI 罕见合作， 等 10 条",
+    "summary": "两家竞争对手正罕见地联手，研究如何界定模型能力增长过快、风险过高的临界点。Anthropic 跟随 OpenAI 公开了；英伟达在 SEC 文件中把季报延迟归咎于“高层基调”问题；黄仁勋为期两天的参议院听证未能平息芯片走私调查，反而让风波扩大；MiniMax 发布文本与图像模型 M4，基准测试追平 Kimi K3.1 Pro，任务成本不到一半，并可在华为芯片上运",
+    "tags": [
+      "AI",
+      "人工智能",
+      "大模型",
+      "AI日报",
+      "科技"
+    ]
+  }
+}

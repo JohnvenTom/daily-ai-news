@@ -127,7 +127,7 @@ def main() -> None:
     rate = args.rate or cfg["video"]["rate"]
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     tmp = AUDIO_DIR / args.date / ".tmp"
-    tmp.mkdir(exist_ok=True)
+    tmp.mkdir(parents=True, exist_ok=True)
 
     manifest_path = EPISODE_DIR / f"{args.date}.audio.json"
     old = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {}
