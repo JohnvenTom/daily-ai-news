@@ -35,7 +35,7 @@ def build_desc(ep: dict, date: str) -> str:
     parts = []
     summary = (ep.get("publish") or {}).get("summary") or ep.get("intro", {}).get("narration", "")
     parts.append(summary.strip())
-    timeline_path = ROOT / "data" / "episodes" / f"{date}.comment.txt"
+    timeline_path = ROOT / "out" / date / "comment.txt"
     if timeline_path.exists():
         parts.append("⏱ 时间轴\n" + timeline_path.read_text(encoding="utf-8").strip())
     links = []
@@ -56,7 +56,7 @@ def publish(date: str, episode: dict, video: Path, confirm: bool = False) -> Non
     title = (pub.get("title") or f"AI日报 {episode.get('date_cn', date)}")[:80]
     desc = build_desc(episode, date)
     tags = [t for t in (pub.get("tags") or []) if t][:10] or bcfg["tags"]
-    cover = ROOT / "out" / f"{date}-cover.jpg"
+    cover = ROOT / "out" / date / "cover.jpg"
 
     print("Bilibili upload plan")
     print(f"  video : {video}")
@@ -94,4 +94,4 @@ if __name__ == "__main__":
     ap.add_argument("--yes", action="store_true")
     args = ap.parse_args()
     ep = json.loads((ROOT / "data" / "episodes" / f"{args.date}.json").read_text(encoding="utf-8"))
-    publish(args.date, ep, ROOT / "out" / f"{args.date}.mp4", confirm=args.yes)
+    publish(args.date, ep, ROOT / "out" / args.date / "video.mp4", confirm=args.yes)

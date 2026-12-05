@@ -82,7 +82,10 @@ def stage_produce(date: str, quality: str, workers: int, skip_render: bool, forc
     audio = json.loads(store.audio_manifest_path(date).read_text(encoding="utf-8"))
     timing = compute_timing(ep, audio["scenes"])
 
-    bgm = ROOT / "video" / "assets" / "audio" / "bgm.mp3"
+    out_dir = ROOT / "out" / date
+    out_dir.mkdir(parents=True, exist_ok=True)
+    bgm = ROOT / "video" / "assets" / "audio" / date / "bgm.mp3"
+    bgm.parent.mkdir(parents=True, exist_ok=True)
     bgm_ok = False
     if bgm.exists() and not force:
         probe = subprocess.run(
@@ -99,16 +102,16 @@ def stage_produce(date: str, quality: str, workers: int, skip_render: bool, forc
             "--out", str(bgm),
         ])
     run([sys.executable, PIPE / "build_video.py", "--date", date])
-    cover = ROOT / "out" / f"{date}-cover.jpg"
+    cover = ROOT / "out" / date / "cover.jpg"
     if force or not cover.exists() or cover.stat().st_mtime < ep_path.stat().st_mtime:
         render_cover(date)
     else:
-        print(f"cover: reused out/{date}-cover.jpg")
+        print(f"cover: reused out/{date}/cover.jpg")
     store.append_history(history_events(ep))
     print(f"episode: {timing['total']:.1f}s · thumbnails and SRT ready")
 
     if not skip_render:
-        out = ROOT / "out" / f"{date}.mp4"
+        out = ROOT / "out" / date / "video.mp4"
         out.parent.mkdir(parents=True, exist_ok=True)
         hyperframes(["render", "--quality", quality, "--workers", str(workers),
                      "--no-browser-gpu", "--output", str(out)])
@@ -117,7 +120,7 @@ def stage_produce(date: str, quality: str, workers: int, skip_render: bool, forc
 
 
 def render_cover(date: str) -> None:
-    frames = ROOT / "out" / "cover_frames"
+    frames = ROOT / "out" / date / "cover_frames"
     if frames.exists():
         for f in frames.glob("*.png"):
             f.unlink()
@@ -127,8 +130,14 @@ def render_cover(date: str) -> None:
     pngs = sorted(frames.glob("*.png"))
     if not pngs:
         raise RuntimeError("cover render produced no frames")
-    cover = ROOT / "out" / f"{date}-cover.jpg"
-    run(["ffmpeg", "-y", "-v", "error", "-i", str(pngs[0]), "-q:v", "2", str(cover)])
+    cover = ROOT / "out" / date / "cover.jpg"
+    from PIL import Image
+    img = Image.open(pngs[0]).convert("RGBA")
+    bg = Image.new("RGBA", img.size, (13, 15, 38, 255))
+    bg.alpha_composite(img)
+    bg.convert("RGB").save(cover, "JPEG", quality=90)
+    import shutil
+    shutil.rmtree(frames, ignore_errors=True)
     print(f"cover: {cover}")
 
 
@@ -152,7 +161,7 @@ def history_events(ep: dict) -> list[dict]:
 def stage_publish(date: str, yes: bool) -> None:
     import publish_bilibili
 
-    video = ROOT / "out" / f"{date}.mp4"
+    video = ROOT / "out" / date / "video.mp4"
     if not video.exists():
         sys.exit(f"video missing: {video}")
     episode = json.loads(store.episode_path(date).read_text(encoding="utf-8"))

@@ -35,6 +35,7 @@ content:
 
 video:
   voice: zh-CN-YunxiNeural
+  voice_en: en-US-AriaNeural
   rate: "+8%"
   fps: 30
   bgm_volume: 0.1

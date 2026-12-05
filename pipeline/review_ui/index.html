@@ -337,7 +337,6 @@ function startReview() {
 $("btn-start").addEventListener("click", () => {
   if (state.job && state.job.status === "running") return toast("已有任务在跑", true);
   if (state.date !== state.today) return toast("历史日期不支持重新抓取；可直接继续编辑或补出片", true, 5000);
-  if (!state.preflight?.llm?.ready) return toast(`LLM 未配置：请在 .env 填 ${state.preflight?.llm?.key_env || "API KEY"}`, true, 7000);
   if (state.qualified || state.episode || state.files?.video) openStartModal();
   else startReview();
 });
@@ -356,8 +355,8 @@ function renderHeader() {
   const llm = state.preflight?.llm;
   const lb = $("llm-badge");
   if (llm) {
-    lb.textContent = llm.ready ? `LLM ${llm.provider} ✓` : `LLM ${llm.provider} ✗ ${llm.key_env || ""}`;
-    lb.className = "badge " + (llm.ready ? "ok" : "bad");
+    lb.textContent = llm.mode === "local" ? "AI 本地 ✓" : `AI ${llm.provider} ✓`;
+    lb.className = "badge ok";
   }
   const bb = $("bili-badge");
   const bili = state.preflight?.bilibili;
@@ -366,7 +365,7 @@ function renderHeader() {
     bb.className = "badge " + (bili.ready ? "ok" : "bad");
   }
   const running = state.job && state.job.status === "running";
-  $("btn-start").disabled = running || !llm?.ready || state.date !== state.today;
+  $("btn-start").disabled = running || state.date !== state.today;
   $("btn-generate").disabled = running || !state.selected.length;
   $("btn-load").style.display = state.episode ? "inline-block" : "none";
   $("btn-save").disabled = running || !state.episode;

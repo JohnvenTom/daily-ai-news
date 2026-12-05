@@ -55,8 +55,10 @@ def prepare_episode_media(ep: dict, date: str) -> bool:
     for scene in ep.get("stories", []):
         if scene.get("layout") != "image":
             continue
-        dest = IMG_DIR / f"{date}-{scene.get('no', '00')}.jpg"
-        rel = f"assets/images/{dest.name}"
+        date_dir = IMG_DIR / date
+        date_dir.mkdir(parents=True, exist_ok=True)
+        dest = date_dir / f"{scene.get('no', '00')}.jpg"
+        rel = f"assets/images/{date}/{dest.name}"
         if dest.exists():
             if scene.get("image") != rel:
                 scene["image"] = rel

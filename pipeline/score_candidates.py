@@ -3,11 +3,12 @@
 import argparse
 import hashlib
 import json
+import re
 import sys
 from datetime import datetime
 
 import store
-from llm import ask_json, config, provider_name
+from llm import ask_json, available, config, provider_name
 
 EXTRACT_SYSTEM = """你是《像素 AI 日报》的编辑助理，负责把候选新闻整理成可筛选的条目。只输出 JSON。"""
 
@@ -262,6 +263,132 @@ def rank_heat(events: list[dict], provider: str | None) -> dict[str, float]:
     return out
 
 
+CATEGORY_RULES = [
+    ("安全", ["安全", "加密", "黑客", "泄露", "投诉", "breach", "security", "encryption", "hack"]),
+    ("芯片", ["芯片", "gpu", "nvidia", "台积电", "hbm", "算力", "chip", "半导体"]),
+    ("医疗", ["医疗", "health", "drug", "制药", "临床", "medicine"]),
+    ("开源", ["开源", "open source", "权重", "weights"]),
+    ("研究", ["研究", "论文", "research", "实验", "benchmark", "model"]),
+    ("商业", ["融资", "ipo", "营收", "revenue", "收购", "acquisition", "deal", "资本"]),
+    ("产品", ["发布", "推出", "browser", "工具", "app", "设备", "launch", "tool"]),
+]
+HOT_ENTITIES = {
+    "openai": 22, "anthropic": 18, "claude": 16, "gemini": 15, "google": 12,
+    "nvidia": 16, "meta": 10, "qwen": 12, "deepseek": 12, "mistral": 9,
+    "kimi": 9, "minimax": 8, "gpt": 13, "llama": 8, "sora": 8, "cursor": 8,
+}
+SOURCE_WEIGHTS = {
+    "TechCrunch AI": 8, "The Verge AI": 8, "Wired": 7, "The Decoder": 7,
+    "Hacker News": 6, "MIT Tech Review": 6, "机器之心": 6, "IT之家": 3,
+}
+
+
+def _norm(text: str) -> str:
+    return re.sub(r"[^a-z0-9一-鿿]", "", (text or "").lower())
+
+
+def _sim(a: str, b: str) -> float:
+    a, b = _norm(a), _norm(b)
+    if not a or not b:
+        return 0.0
+    if a in b or b in a:
+        return 1.0
+    ca = set(re.findall(r"[a-z0-9]+|[一-鿿]", a))
+    cb = set(re.findall(r"[a-z0-9]+|[一-鿿]", b))
+    if not ca or not cb:
+        return 0.0
+    return len(ca & cb) / len(ca | cb)
+
+
+def _category(text: str) -> str:
+    low = (text or "").lower()
+    for name, words in CATEGORY_RULES:
+        if any(w in low for w in words):
+            return name
+    return "产品"
+
+
+def _first_number(text: str) -> str:
+    m = re.search(r"\d[\d,.]*\s*(?:亿|万|%|美元|GB|TB|小时|h)?", text or "")
+    return m.group(0).strip() if m else ""
+
+
+def heuristic_extract(candidates: list[dict]) -> list[dict]:
+    items = []
+    for i, src in enumerate(candidates):
+        text = f"{src.get('title','')} {src.get('summary','')}"
+        layout = "text"
+        stat = {"value": "", "label": "", "bars": []}
+        quote = {"text": "", "who": ""}
+        if src.get("image"):
+            layout = "image"
+        num = _first_number(src.get("summary", ""))
+        if layout != "image" and num:
+            layout = "data"
+            stat = {"value": num[:8], "label": "关键数字", "bars": []}
+        if layout == "text":
+            m = re.search(r"[\"“]([^\"”]{8,60})[\"”]", text)
+            if m:
+                layout = "quote"
+                quote = {"text": m.group(1), "who": ""}
+        items.append({
+            "cid": f"c{i + 1:03d}",
+            "source": src.get("source", ""),
+            "link": src.get("link", ""),
+            "published": src.get("published"),
+            "title_original": src["title"],
+            "title_cn": src["title"][:40],
+            "summary_cn": (src.get("summary") or src["title"])[:160],
+            "category": _category(text),
+            "layout": layout,
+            "stat": stat,
+            "quote": quote,
+            "image_url": src.get("image", "") if layout == "image" else "",
+        })
+    return items
+
+
+def heuristic_groups(items: list[dict], history: list[dict]) -> list[dict]:
+    groups, used = [], set()
+    for i, it in enumerate(items):
+        if it["cid"] in used:
+            continue
+        used.add(it["cid"])
+        members = [it]
+        for other in items[i + 1:]:
+            if other["cid"] in used:
+                continue
+            if _sim(it["title_original"], other["title_original"]) >= 0.62 or _sim(it["summary_cn"], other["summary_cn"]) >= 0.7:
+                members.append(other)
+                used.add(other["cid"])
+        key = it["title_cn"][:40]
+        repeat, hist_id = False, ""
+        for ev in history:
+            if _sim(key, ev.get("title", "") or ev.get("event_key", "")) >= 0.85:
+                repeat, hist_id = True, ev.get("id", "")
+                break
+        groups.append({
+            "event_key": key,
+            "cids": [m["cid"] for m in members],
+            "history_repeat": repeat,
+            "history_update": False,
+            "history_id": hist_id,
+        })
+    return groups
+
+
+def heuristic_heat(merged: list[dict]) -> None:
+    for event in merged:
+        text = f"{event['title_cn']} {event['summary_cn']}".lower()
+        heat = 25 + event["cluster_size"] * 7
+        heat += sum(weight for word, weight in HOT_ENTITIES.items() if word in text)
+        main = event["sources"][0]["name"] if event.get("sources") else ""
+        heat += SOURCE_WEIGHTS.get(main, 2)
+        if re.search(r"\d", text):
+            heat += 6
+        event["heat"] = round(min(100.0, heat), 1)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
@@ -274,13 +401,22 @@ def main() -> None:
         sys.exit(f"no raw candidates: {store.RAW / f'{args.date}.json'}")
     candidates = raw["items"]
 
-    items = extract_all(candidates, args.provider, cfg)
-    history_text = _history_context(int(cfg["content"]["history_days"]), args.date)
-    groups = cluster(items, history_text, args.provider, cfg)
-    merged = merge_groups(groups, items, args.date)
-    heat = rank_heat(merged, args.provider)
-    for event in merged:
-        event["heat"] = round(heat.get(event["event_key"], 50.0), 1)
+    local = not available(args.provider)
+    history_events = store.load_history(int(cfg["content"]["history_days"]), args.date)
+    if local:
+        print("[local mode] no LLM key: heuristic extract/cluster/heat", file=sys.stderr)
+        items = heuristic_extract(candidates)
+        groups = heuristic_groups(items, history_events)
+        merged = merge_groups(groups, items, args.date)
+        heuristic_heat(merged)
+    else:
+        items = extract_all(candidates, args.provider, cfg)
+        history_text = _history_context(int(cfg["content"]["history_days"]), args.date)
+        groups = cluster(items, history_text, args.provider, cfg)
+        merged = merge_groups(groups, items, args.date)
+        heat = rank_heat(merged, args.provider)
+        for event in merged:
+            event["heat"] = round(heat.get(event["event_key"], 50.0), 1)
     merged.sort(key=lambda e: (e["heat"], e["cluster_size"], e.get("published") or ""), reverse=True)
     cap = int(cfg["content"].get("max_candidates_for_review", 200))
     merged = merged[:cap]

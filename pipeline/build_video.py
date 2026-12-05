@@ -335,7 +335,7 @@ def build(ep: dict, audio_manifest: dict, cfg: dict):
         )
     audio_html.append(
         f'<audio id="bgm" data-start="0" data-duration="{timing["total"]}" data-track-index="3" '
-        f'data-volume="{cfg["video"]["bgm_volume"]}" src="assets/audio/bgm.mp3"></audio>'
+        f'data-volume="{cfg["video"]["bgm_volume"]}" src="assets/audio/{ep["id"]}/bgm.mp3"></audio>'
     )
 
     progress = "".join(f'<i id="pg-{i}"></i>' for i in range(len(timing["order"])))
@@ -407,9 +407,40 @@ def build(ep: dict, audio_manifest: dict, cfg: dict):
 
 
 def build_cover(ep: dict, timing: dict) -> str:
-    lines = ["".join(s.get("title_lines", []))[:14] for s in ep["stories"][:2]]
-    count = f'{len(ep["stories"])} 条要闻'
-    headline = "".join(f'<span class="cv-line">{esc(x)}</span>' for x in lines)
+    def colorize(text: str) -> str:
+        out = []
+        for i, ch in enumerate(text):
+            if ch.strip() == "":
+                out.append(" ")
+            else:
+                out.append(f'<span style="color:{GRID_COLORS[i % len(GRID_COLORS)]}">{esc(ch)}</span>')
+        return "".join(out)
+
+    def cover_title(story: dict) -> str:
+        lines = story.get("title_lines") or [story.get("title", "")]
+        text = ""
+        for line in lines:
+            candidate = f"{text} {line}".strip()
+            if text and len(candidate) > 14:
+                break
+            text = candidate
+        return text[:16]
+
+    accents = ["#ffd93d", "#4de8ff", "#ff5bd0"]
+    cards = ""
+    for i, story in enumerate(ep["stories"][:3]):
+        accent = accents[i % len(accents)]
+        cards += f'''
+      <div class="card">
+        <span class="num" style="color:{accent}">{esc(story.get("no", f"{i+1:02d}"))}</span>
+        <div class="card-body">
+          <div class="cat" style="color:{accent}">{esc(story.get("section", ""))}</div>
+          <div class="t">{esc(cover_title(story))}</div>
+        </div>
+      </div>'''
+
+    brand = colorize("像素 AI 日报")
+    date_big = ep["date_short"][5:]
     return f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -420,17 +451,26 @@ def build_cover(ep: dict, timing: dict) -> str:
 html, body {{ width:1146px; height:717px; overflow:hidden; background:#0d0f26; color:#f4f1ff; font-family:"Fusion Pixel"; }}
 #cover {{ position:relative; width:1146px; height:717px; overflow:hidden; }}
 .chk {{ position:absolute; inset:0; background-image:repeating-linear-gradient(0deg,rgba(244,241,255,.04) 0 10px,transparent 10px 20px),repeating-linear-gradient(90deg,rgba(244,241,255,.03) 0 10px,transparent 10px 20px); }}
-.ghost {{ position:absolute; right:-20px; top:-60px; font-size:340px; color:#ffd93d; opacity:.1; line-height:1; }}
-.bar {{ position:absolute; left:-40px; right:-40px; bottom:84px; height:86px; background:#ffd93d; opacity:.16; transform:rotate(-3deg); }}
-.top {{ position:absolute; top:40px; left:56px; right:56px; display:flex; justify-content:space-between; font-size:24px; color:#9d98c7; letter-spacing:.12em; }}
+.ghost {{ position:absolute; right:-30px; bottom:-60px; font-size:300px; color:#ffd93d; opacity:.08; line-height:1; letter-spacing:-.03em; }}
+.band {{ position:absolute; left:-80px; top:420px; width:1400px; height:110px; background:#ffd93d; opacity:.13; transform:rotate(-4deg); }}
+.stars i {{ position:absolute; width:12px; height:12px; background:#ffd93d; opacity:.55; }}
+.top {{ position:absolute; top:34px; left:48px; right:48px; display:flex; justify-content:space-between; font-size:22px; color:#9d98c7; letter-spacing:.14em; }}
 .top b {{ color:#ffd93d; font-weight:400; }}
-h1 {{ position:absolute; left:56px; top:150px; display:flex; flex-direction:column; gap:14px; }}
-.cv-line {{ font-size:72px; line-height:1.2; text-shadow:6px 6px 0 #050614; max-width:1030px; }}
-.sub {{ position:absolute; left:56px; top:440px; display:flex; gap:14px; }}
-.chip {{ background:#4de8ff; color:#050614; border:3px solid #050614; box-shadow:5px 5px 0 #050614; padding:8px 14px; font-size:22px; }}
-.chip.p {{ background:#9d8cff; }}
-.bottom {{ position:absolute; left:0; right:0; bottom:0; height:64px; background:#050614; border-top:3px solid #ffd93d; display:flex; align-items:center; padding:0 40px; font-size:22px; color:#9d98c7; letter-spacing:.14em; }}
-.stars i {{ position:absolute; width:12px; height:12px; background:#ffd93d; opacity:.5; }}
+.left {{ position:absolute; left:48px; top:98px; width:520px; }}
+.brand {{ font-size:74px; line-height:1.12; letter-spacing:.02em; text-shadow:6px 6px 0 #050614; }}
+.date {{ margin-top:10px; font-size:132px; line-height:.95; letter-spacing:.01em; text-shadow:10px 10px 0 #ff5bd0; font-variant-numeric:tabular-nums; }}
+.chips {{ display:flex; gap:12px; margin-top:26px; }}
+.chip {{ background:#4de8ff; color:#050614; border:3px solid #050614; box-shadow:5px 5px 0 #050614; padding:8px 14px 10px; font-size:22px; }}
+.chip.alt {{ background:#a8ff5b; }}
+.sub {{ margin-top:20px; font-size:20px; color:#9d98c7; letter-spacing:.14em; }}
+.cards {{ position:absolute; right:44px; top:96px; width:520px; display:flex; flex-direction:column; gap:16px; }}
+.card {{ display:flex; gap:14px; align-items:center; background:#151a3c; border:3px solid #050614; box-shadow:7px 7px 0 #050614; padding:14px 16px; min-height:116px; }}
+.num {{ font-size:54px; line-height:1; min-width:76px; text-shadow:4px 4px 0 #050614; font-variant-numeric:tabular-nums; }}
+.card-body {{ min-width:0; }}
+.cat {{ font-size:18px; letter-spacing:.14em; margin-bottom:4px; }}
+.t {{ font-size:34px; line-height:1.24; color:#f4f1ff; }}
+.bottom {{ position:absolute; left:0; right:0; bottom:0; height:58px; background:#050614; border-top:3px solid #ffd93d; display:flex; align-items:center; justify-content:space-between; padding:0 40px; font-size:20px; color:#9d98c7; letter-spacing:.12em; }}
+.bottom b {{ color:#ffd93d; font-weight:400; }}
 </style>
 <script src="../vendor/gsap.min.js"></script>
 </head>
@@ -438,14 +478,20 @@ h1 {{ position:absolute; left:56px; top:150px; display:flex; flex-direction:colu
 <div id="cover" data-composition-id="cover" data-width="1146" data-height="717" data-start="0" data-duration="0.2">
   <div class="chk"></div><div class="ghost">AI</div>
   <div class="stars">
-    <i style="left:120px;top:110px"></i><i style="left:980px;top:150px;width:18px;height:18px"></i>
-    <i style="left:880px;top:520px"></i><i style="left:420px;top:600px;width:16px;height:16px"></i>
+    <i style="left:120px;top:70px"></i><i style="left:980px;top:80px;width:16px;height:16px"></i>
+    <i style="left:860px;top:600px"></i><i style="left:400px;top:620px;width:15px;height:15px"></i>
   </div>
-  <div class="bar"></div>
-  <div class="top"><span><b>PIXEL</b> AI DAILY</span><span>{esc(ep["date_short"])} \u00b7 {esc(ep["episode_no"])}</span></div>
-  <h1>{headline}</h1>
-  <div class="sub"><span class="chip">{esc(count)}</span><span class="chip p">每天 19:00</span></div>
-  <div class="bottom">像素 AI 日报 \u00b7 三分钟看懂今天的 AI 世界</div>
+  <div class="band"></div>
+  <div class="top"><span><b>PIXEL</b> AI DAILY</span><span>{esc(ep["date_short"])} / {esc(ep["weekday"])} · {esc(ep["episode_no"])}</span></div>
+  <div class="left">
+    <div class="brand">{brand}</div>
+    <div class="date">{esc(date_big)}</div>
+    <div class="chips"><span class="chip">{len(ep["stories"])} 条要闻</span><span class="chip alt">每天 19:00</span></div>
+    <div class="sub">DEEP BRIEF · PIXEL AI DAILY</div>
+  </div>
+  <div class="cards">{cards}
+  </div>
+  <div class="bottom"><span><b>PIXEL</b> AI DAILY · 今天的 AI 世界，三分钟看明白</span><span>{esc(ep["episode_no"].replace("EP.", "VOL."))}</span></div>
 </div>
 <script>window.__timelines = window.__timelines || {{}}; window.__timelines["cover"] = gsap.timeline({{ paused: true }});</script>
 </body>
@@ -465,8 +511,13 @@ def main() -> None:
     (VIDEO / "index.html").write_text(markup, encoding="utf-8")
     (VIDEO / "cover").mkdir(exist_ok=True)
     (VIDEO / "cover" / "cover.html").write_text(cover, encoding="utf-8")
-    (EPISODES / f"{args.date}.srt").write_text(srt, encoding="utf-8")
-    (EPISODES / f"{args.date}.comment.txt").write_text(comments, encoding="utf-8")
+    out_dir = ROOT / "out" / args.date
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "subtitles.srt").write_text(srt, encoding="utf-8")
+    (out_dir / "comment.txt").write_text(comments, encoding="utf-8")
+    (out_dir / "episode.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
+    (out_dir / "composition.html").write_text(markup, encoding="utf-8")
+    (out_dir / "cover.html").write_text(cover, encoding="utf-8")
     print(f"wrote index.html + cover.html + srt + comment (total {timing['total']:.1f}s, {len(timing['order'])} scenes)")
 
 
@@ -539,10 +590,12 @@ TEMPLATE = r"""<!doctype html>
       }
       .hl-line { display: block; white-space: nowrap; }
       .layout-text .headline { font-size: 104px; max-width: 980px; }
-      .layout-text .points li { font-size: 40px; }
+      .layout-image .headline { font-size: 84px; max-width: 900px; }
+      .layout-text .points li { font-size: 34px; }
       .layout-quote .headline { font-size: 88px; }
-      .points { list-style: none; margin-top: 42px; display: flex; flex-direction: column; gap: 20px; max-width: 900px; }
-      .points li { display: flex; gap: 18px; align-items: flex-start; font-size: 36px; line-height: 1.4; }
+      .points { list-style: none; margin-top: 42px; display: flex; flex-direction: column; gap: 20px; max-width: 940px; }
+      .points li { display: flex; gap: 18px; align-items: flex-start; font-size: 34px; line-height: 1.45; }
+      .points li > span { text-wrap: balance; }
       .points li::before {
         content: ""; flex: 0 0 18px; height: 18px; margin-top: 14px;
         background: var(--a); box-shadow: 4px 4px 0 var(--outline);

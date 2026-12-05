@@ -17,7 +17,7 @@ from urllib.parse import parse_qs, urlparse
 
 import store
 import write_episode
-from llm import config as llm_config, provider_name
+from llm import available, config as llm_config, provider_name
 
 ROOT = Path(__file__).resolve().parent.parent
 PIPE = ROOT / "pipeline"
@@ -54,7 +54,7 @@ def preflight() -> dict:
     prov = cfg["llm"]["providers"].get(name, {})
     kind = prov.get("kind", "")
     key_env = prov.get("api_key_env", "")
-    ready = kind == "mock" or bool(os.environ.get(key_env, "").strip())
+    mode = "external" if available(name) else "local"
     bili_file = ROOT / "secrets" / "bilibili.json"
     bili_ready = False
     if bili_file.exists():
@@ -65,7 +65,7 @@ def preflight() -> dict:
             bili_ready = False
     bili_ready = bili_ready or bool(os.environ.get("BILI_SESSDATA") and os.environ.get("BILI_JCT"))
     return {
-        "llm": {"provider": name, "kind": kind, "key_env": key_env, "ready": ready},
+        "llm": {"provider": name, "kind": kind, "mode": mode, "key_env": key_env, "ready": True},
         "bilibili": {"ready": bili_ready},
     }
 
@@ -239,11 +239,11 @@ class Handler(BaseHTTPRequestHandler):
         decisions = store.load_json(store.decisions_path(day))
         episode = store.load_json(store.episode_path(day))
         files = {}
-        for label, name in (("video", f"{day}.mp4"), ("cover", f"{day}-cover.jpg"), ("srt", f"{day}.srt")):
-            p = OUT / name
+        for label, name in (("video", "video.mp4"), ("cover", "cover.jpg"), ("srt", "subtitles.srt")):
+            p = OUT / day / name
             if p.exists():
                 st = p.stat()
-                files[label] = {"url": f"/files/{name}", "size": st.st_size, "mtime": int(st.st_mtime), "path": str(p)}
+                files[label] = {"url": f"/files/{day}/{name}", "size": st.st_size, "mtime": int(st.st_mtime), "path": str(p)}
         cfg = llm_config()
         self._json({
             "date": day,
@@ -280,8 +280,7 @@ class Handler(BaseHTTPRequestHandler):
             return self._error("kind must be review|produce")
         if kind == "produce" and not store.episode_path(day).exists():
             return self._error("episode missing; generate the script first")
-        if kind == "review" and not preflight()["llm"]["ready"]:
-            return self._error(f"LLM provider not configured (missing {preflight()['llm']['key_env']})")
+
         try:
             job = start_job(day, kind, body)
         except RuntimeError as exc:
@@ -329,7 +328,7 @@ class Handler(BaseHTTPRequestHandler):
     def api_reveal(self, body: dict):
         target = body.get("target", "video")
         day = body.get("date") or _today()
-        path = OUT / (f"{day}.mp4" if target == "video" else f"{day}-cover.jpg")
+        path = OUT / day / ("video.mp4" if target == "video" else "cover.jpg")
         if not path.exists():
             return self._error("file not found", 404)
         if os.name == "nt":

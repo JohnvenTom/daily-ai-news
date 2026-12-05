@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """Write an episode script for exactly the user-selected items, keeping each item's AI layout."""
+import re
 import sys
 from datetime import datetime
 
-from llm import ask_json, config
+from llm import ask_json, available, config
 
 ICONS = ["chip", "coin", "rocket", "cube", "phone", "eye", "lock", "car", "chart", "robot"]
 ACCENTS = ["yellow", "cyan", "magenta", "lime", "orange", "purple", "red", "blue"]
@@ -14,6 +15,126 @@ CATEGORY_ICON = {
 LAYOUT_LABEL = {"image": "图文", "data": "数据", "text": "文字", "quote": "引用"}
 
 SYSTEM = "你是《像素 AI 日报》的主编兼配音撰稿人，只输出 JSON。"
+
+KICKER = {
+    "模型": "MODEL", "产品": "PRODUCT", "开源": "OPEN SOURCE", "商业": "BUSINESS",
+    "安全": "SECURITY", "研究": "RESEARCH", "芯片": "CHIP", "医疗": "HEALTH",
+    "工业": "INDUSTRY", "资本": "CAPITAL", "其他": "AI",
+}
+
+
+def _split_title(title: str) -> list[str]:
+    title = re.sub(r"\s+", " ", (title or "").strip())
+    if not title:
+        return [""]
+
+    def width(ch: str) -> float:
+        return 1.0 if "一" <= ch <= "鿿" else 0.55
+
+    def split_chars(text: str, limit: float) -> list[str]:
+        lines, cur, curw = [], "", 0.0
+        for ch in text:
+            cw = width(ch)
+            if cur and curw + cw > limit:
+                lines.append(cur.strip())
+                cur, curw = "", 0.0
+            cur += ch
+            curw += cw
+        if cur.strip():
+            lines.append(cur.strip())
+        return lines
+
+    if " " in title:
+        lines, cur, curw = [], "", 0.0
+        for token in title.split(" "):
+            tw = sum(width(c) for c in token)
+            if tw > 9:
+                if cur:
+                    lines.append(cur)
+                    cur, curw = "", 0.0
+                lines.extend(split_chars(token, 9))
+                continue
+            sep = 0.5 if cur else 0.0
+            if cur and curw + sep + tw > 9:
+                lines.append(cur)
+                cur, curw = token, tw
+            else:
+                cur = (cur + " " + token).strip()
+                curw += sep + tw
+        if cur:
+            lines.append(cur)
+    else:
+        lines = split_chars(title, 9)
+    return lines[:3] if len(lines) <= 3 else lines[:2] + [" ".join(lines[2:])]
+
+
+
+def _clauses(text: str) -> list[str]:
+    parts = re.split(r"(?<=[，。；！？,;!?])", (text or "").strip())
+    out = []
+    for part in parts:
+        part = part.strip().strip("，。；！？,;!? ").strip()
+        if part:
+            out.append(part)
+    return out
+
+
+def _narration(summary: str) -> str:
+    text = (summary or "").strip()
+    if text and text[-1] not in "。！？.!?":
+        text += "。"
+    if len(text) <= 120:
+        return text
+    clauses = _clauses(text)
+    out = ""
+    for clause in clauses:
+        candidate = f"{out}，{clause}" if out else clause
+        if len(candidate) > 118:
+            break
+        out = candidate
+    return (out + "。") if out else text[:118] + "。"
+
+def _local_draft(date: str, selected: list[dict]) -> dict:
+    """Template writer used when no LLM key is configured (real summaries, no fabrication)."""
+    day = datetime.strptime(date, "%Y-%m-%d")
+    stories = []
+    for item in selected:
+        title = item.get("title") or item.get("title_cn") or item.get("title_original", "")
+        lines = _split_title(title)
+        summary = item.get("summary_cn") or item.get("summary") or title
+        cat = item.get("category", "其他")
+        layout = item.get("layout", "text")
+        filler = {"报道称", "据悉", "消息称", "OpenAI 表示", "OpenAI 称", "公司表示", "官方表示"}
+        points = []
+        for clause in _clauses(summary):
+            if len(points) >= (2 if layout == "text" else 1):
+                break
+            if clause in filler or len(clause) < 6:
+                continue
+            if len(clause) <= 24 and re.search(r"(称|表示|指出|报告称)$", clause):
+                continue
+            if len(clause) <= 38:
+                points.append(["要点" if not points else "进展", clause])
+        if not points:
+            points = [["要点", title if len(title) <= 38 else "详见本期口播"]]
+        stories.append({
+            "kicker": KICKER.get(cat, "AI"),
+            "section": cat,
+            "title_lines": lines,
+            "points": points,
+            "narration": _narration(summary),
+        })
+    first = (selected[0].get("title_cn") or selected[0].get("title_original", ""))[:24] if selected else ""
+    return {
+        "intro": {"narration": f"晚上好，今天是{day.month}月{day.day}日，这里是像素 AI 日报。本期共 {len(selected)} 条要闻，我们直接开始。"},
+        "stories": stories,
+        "outro": {"narration": "以上就是今天的像素 AI 日报。开源、资本与安全仍在快速变化。明晚七点，继续把 AI 世界看明白。"},
+        "publish": {
+            "title": f"AI日报 {day.month}月{day.day}日｜{first} 等 {len(selected)} 条",
+            "summary": "；".join(s[:60] for s in (x["narration"] for x in stories[:3])),
+            "tags": ["AI", "人工智能", "大模型", "AI日报", "科技"],
+        },
+    }
 
 PROMPT = """今天是 {date}。以下是用户手动筛选、按播放顺序排好的 {count} 条新闻（版式已由系统基于内容确定，不要更改）：
 {items}
@@ -41,7 +162,7 @@ def _clean_story(story: dict, item: dict, idx: int) -> dict:
     points = []
     for p in (story.get("points") or [])[:3]:
         if isinstance(p, (list, tuple)) and len(p) >= 2:
-            points.append([str(p[0])[:6], str(p[1])[:24]])
+            points.append([str(p[0])[:6], str(p[1])[:40]])
     if not points:
         points = [["要点", item.get("summary_cn", "")[:20]]]
     layout = item.get("layout", "text")
@@ -73,8 +194,11 @@ def generate_brief(date: str, ep_no: str, selected: list[dict]) -> dict:
             f"版式:{layout} | 概要:{item.get('summary_cn')} | 历史:{flag} | "
             f"来源:{','.join(s.get('name','') for s in item.get('sources', []))}"
         )
-    prompt = PROMPT.format(date=date, items="\n".join(listing), count=len(selected))
-    draft = ask_json(SYSTEM, prompt, role="writer", temperature=0.6)
+    if available():
+        prompt = PROMPT.format(date=date, items="\n".join(listing), count=len(selected))
+        draft = ask_json(SYSTEM, prompt, role="writer", temperature=0.6)
+    else:
+        draft = _local_draft(date, selected)
 
     day = datetime.strptime(date, "%Y-%m-%d")
     weekdays = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"]

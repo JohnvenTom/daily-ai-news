@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 import edge_tts
+import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "video" / "assets" / "audio"
@@ -91,7 +92,9 @@ async def build_scene(text: str, voice: str, rate: str, sid: str, date: str, tmp
 
     gap_file = tmp / "gap.mp3"
     silence(gap_file)
-    out = AUDIO_DIR / f"{date}-{sid}.mp3"
+    scene_dir = AUDIO_DIR / date
+    scene_dir.mkdir(parents=True, exist_ok=True)
+    out = scene_dir / f"{sid}.mp3"
     concat(files, out, gap_file)
 
     spans = []
@@ -100,8 +103,9 @@ async def build_scene(text: str, voice: str, rate: str, sid: str, date: str, tmp
         spans.append({"text": sentence, "start": round(cursor, 3), "end": round(cursor + dur, 3)})
         cursor += dur + GAP_SEC
     return {
-        "file": f"assets/audio/{out.name}",
+        "file": f"assets/audio/{date}/{out.name}",
         "duration": round(probe(out), 3),
+        "voice": voice,
         "sentences": spans,
     }
 
@@ -110,16 +114,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
     ap.add_argument("--voice", default=None)
+    ap.add_argument("--voice-en", default=None)
     ap.add_argument("--rate", default=None)
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
 
     ep = json.loads((EPISODE_DIR / f"{args.date}.json").read_text(encoding="utf-8"))
     scenes = [ep["intro"], *ep.get("stories", []), *ep.get("sections", []), ep["outro"]]
-    voice = args.voice or "zh-CN-YunxiNeural"
-    rate = args.rate or "+8%"
+    cfg = yaml.safe_load((ROOT / "config.yaml").read_text(encoding="utf-8"))
+    voice = args.voice or cfg["video"]["voice"]
+    voice_en = args.voice_en or cfg["video"].get("voice_en", "en-US-AriaNeural")
+    rate = args.rate or cfg["video"]["rate"]
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
-    tmp = AUDIO_DIR / f".tmp-{args.date}"
+    tmp = AUDIO_DIR / args.date / ".tmp"
     tmp.mkdir(exist_ok=True)
 
     manifest_path = EPISODE_DIR / f"{args.date}.audio.json"
@@ -130,14 +137,17 @@ def main() -> None:
     async def run():
         for scene in scenes:
             sid = scene["scene"]
-            digest = hashlib.sha1(f"{voice}|{rate}|{scene['narration']}".encode("utf-8")).hexdigest()
+            cjk = len(re.findall(r"[一-鿿]", scene["narration"]))
+            latin = len(re.findall(r"[A-Za-z]", scene["narration"]))
+            scene_voice = voice if cjk >= latin * 0.6 else voice_en
+            digest = hashlib.sha1(f"{scene_voice}|{rate}|{scene['narration']}".encode("utf-8")).hexdigest()
             prev = old_scenes.get(sid, {})
-            audio_file = AUDIO_DIR / f"{args.date}-{sid}.mp3"
+            audio_file = AUDIO_DIR / args.date / f"{sid}.mp3"
             if not args.force and prev.get("hash") == digest and audio_file.exists():
                 manifest["scenes"][sid] = prev
                 print(f"{sid}: reused ({prev.get('duration', 0):.2f}s)")
                 continue
-            entry = await build_scene(scene["narration"], voice, rate, sid, args.date, tmp)
+            entry = await build_scene(scene["narration"], scene_voice, rate, sid, args.date, tmp)
             entry["hash"] = digest
             manifest["scenes"][sid] = entry
             print(f"{sid}: {entry['duration']:.2f}s / {len(entry['sentences'])} sentences")

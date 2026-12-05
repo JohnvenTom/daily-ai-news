@@ -13,7 +13,7 @@
       "像素 AI 日报",
       "12.04"
     ],
-    "narration": "早上好，今天是十二月四日，这里是像素 AI 日报。英伟达掌门人上国会、OpenAI 融资遇冷、开源大模型继续狂飙，八条消息，带你三分钟看懂今天的 AI 世界。"
+    "narration": "晚上好，今天是12月4日，这里是像素 AI 日报。本期共 10 条要闻，我们直接开始。"
   },
   "stories": [
     {
@@ -21,18 +21,22 @@
       "no": "01",
       "sources": [
         {
-          "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/279.htm"
+          "name": "TechCrunch AI",
+          "link": "https://techcrunch.com/2026/12/03/nvidia-ceo-jensen-huangs-credibility-takes-a-beating-in-the-senate/"
         },
         {
-          "name": "MIT Tech Review",
-          "link": "https://www.technologyreview.com/2026/12/04/1150892/the-download-air-breathing-satellites-ai-drug-industry/"
+          "name": "The Verge AI",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1050049/jensen-huang-disastrous-performance-congress"
+        },
+        {
+          "name": "Wired",
+          "link": "https://www.wired.com/story/jensen-huangs-story-keeps-changing/"
         }
       ],
-      "source_count": 2,
+      "source_count": 3,
       "history_update": false,
-      "event_id": "2026-12-04-1306396e07",
-      "event_key": "event-2",
+      "event_id": "2026-12-04-122dfd7db7",
+      "event_key": "黄仁勋三小时听证 芯片去向成焦点",
       "title_lines": [
         "黄仁勋三小时听证",
         "芯片去向成焦点"
@@ -40,30 +44,26 @@
       "title": "黄仁勋三小时听证芯片去向成焦点",
       "points": [
         [
-          "质询焦点",
-          "芯片走私与对华出口管制"
-        ],
-        [
-          "现场表态",
-          "关键问题多次前后矛盾"
+          "要点",
+          "英伟达 CEO 黄仁勋出席美国参议院听证会"
         ]
       ],
-      "kicker": "NVIDIA",
+      "kicker": "BUSINESS",
       "section": "商业",
-      "narration": "第一条，黄仁勋出席美国参议院听证会，接受三小时质询。两党议员围绕芯片流入中国、他与白宫的关系以及公司治理轮番发难，他的公开说法也多次前后矛盾。",
-      "layout": "image",
+      "narration": "英伟达 CEO 黄仁勋出席美国参议院听证会，接受三小时质询，两党议员围绕芯片流入中国、出口管制与公司治理轮番发问。",
+      "layout": "data",
       "stat": {
-        "value": "",
-        "label": "",
+        "value": "3h",
+        "label": "参议院听证",
         "bars": []
       },
       "quote": {
         "text": "",
         "who": ""
       },
-      "image_url": "https://img13.360buyimg.com/pcpubliccms/jfs/t1/594294/5/9346/109073/6b111bceF3e7aca49/00835a05a0102db3.png",
-      "image": "assets/images/2026-12-04-01.jpg",
-      "icon": "lock",
+      "image_url": "",
+      "image": "",
+      "icon": "coin",
       "accent": "yellow"
     },
     {
@@ -71,49 +71,42 @@
       "no": "02",
       "sources": [
         {
-          "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/274.htm"
-        },
-        {
           "name": "The Decoder",
-          "link": "https://the-decoder.com/google-is-forcing-websites-to-upgrade-their-encryption-by-march-2027-or-face-full-screen-chrome-warnings/"
+          "link": "https://the-decoder.com/openai-falls-nearly-20-percent-short-of-its-own-revenue-forecast-ahead-of-potential-ipo-report-says/"
         }
       ],
-      "source_count": 2,
+      "source_count": 1,
       "history_update": false,
-      "event_id": "2026-12-04-c2ddb22bcf",
-      "event_key": "event-4",
+      "event_id": "2026-12-04-dce9791ee3",
+      "event_key": "OpenAI 营收不及预期 上市前承压",
       "title_lines": [
-        "OpenAI 融资遇冷",
-        "泡沫开始漏气？"
+        "OpenAI",
+        "营收不及预期",
+        "上市前承压"
       ],
-      "title": "OpenAI 融资遇冷泡沫开始漏气？",
+      "title": "OpenAI营收不及预期上市前承压",
       "points": [
         [
-          "资本信号",
-          "融资难度明显上升"
-        ],
-        [
-          "算力价格",
-          "GPU 租金仍然持平"
+          "要点",
+          "报道称 OpenAI 年化营收停在 500 亿美元附近"
         ]
       ],
-      "kicker": "OPENAI",
-      "section": "资本",
-      "narration": "第二条，OpenAI 融资传出寒意。有报道称，资本市场对 AI 泡沫的耐心正在耗尽。但被视为行业风向标的 GPU 租赁价格仍然持平，算力市场还没有真正转向。",
-      "layout": "image",
+      "kicker": "BUSINESS",
+      "section": "商业",
+      "narration": "报道称 OpenAI 年化营收停在 500 亿美元附近，比内部预测低近两成，GPT-6.2 表现被认为是主要原因之一。",
+      "layout": "data",
       "stat": {
-        "value": "",
-        "label": "",
+        "value": "-20%",
+        "label": "营收缺口",
         "bars": []
       },
       "quote": {
         "text": "",
         "who": ""
       },
-      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/e1d82be1-0a8d-4c7b-91dd-a7818c32f0f1.jpg",
-      "image": "assets/images/2026-12-04-02.jpg",
-      "icon": "rocket",
+      "image_url": "",
+      "image": "",
+      "icon": "coin",
       "accent": "cyan"
     },
     {
@@ -122,51 +115,32 @@
       "sources": [
         {
           "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/282.htm"
-        },
-        {
-          "name": "The Verge AI",
-          "link": "https://www.theverge.com/tech/1050304/doordash-november-cyberattack-ai-tools-data-breach"
+          "link": "https://www.ithome.com/1/037/281.htm"
         }
       ],
-      "source_count": 2,
+      "source_count": 1,
       "history_update": false,
-      "event_id": "2026-12-04-a3220d1309",
-      "event_key": "event-0",
+      "event_id": "2026-12-04-380fb88382",
+      "event_key": "英伟达疑遭黑客入侵 650GB 数据被窃",
       "title_lines": [
-        "Qwen4 稀疏架构",
-        "逼近闭源旗舰"
+        "英伟达疑遭黑客入侵",
+        "650GB 数据被窃"
       ],
-      "title": "Qwen4 稀疏架构逼近闭源旗舰",
+      "title": "英伟达疑遭黑客入侵650GB 数据被窃",
       "points": [
         [
-          "参数结构",
-          "350 亿总参 / 30 亿激活"
-        ],
-        [
-          "社区热度",
-          "HN 七百+ 讨论"
+          "要点",
+          "勒索组织 INC Ransom 声称入侵英伟达内部系统"
         ]
       ],
-      "kicker": "QWEN4",
-      "section": "开源",
-      "narration": "第三条，开源阵营再出重拳。通义千问新一代稀疏模型登上 Hacker News 头条，总参数三百五十亿，推理只激活三十亿，用更低成本逼近闭源旗舰，社区讨论超过七百条。",
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "勒索组织 INC Ransom 声称入侵英伟达内部系统，窃取约 650GB 敏感资料，并给出 21 天谈判期限。",
       "layout": "data",
       "stat": {
-        "value": "4",
-        "label": "演示指标",
-        "bars": [
-          {
-            "label": "本月",
-            "value": "4",
-            "pct": 27
-          },
-          {
-            "label": "上月",
-            "value": "2",
-            "pct": 15
-          }
-        ]
+        "value": "650GB",
+        "label": "疑似泄露数据",
+        "bars": []
       },
       "quote": {
         "text": "",
@@ -174,7 +148,7 @@
       },
       "image_url": "",
       "image": "",
-      "icon": "phone",
+      "icon": "lock",
       "accent": "magenta"
     },
     {
@@ -182,171 +156,22 @@
       "no": "04",
       "sources": [
         {
-          "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/262.htm"
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/confidential-anthropic-and-openai-research-prompted-the-call-to-move-to-post-quantum-cryptography/"
         },
         {
           "name": "The Verge AI",
-          "link": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
-        }
-      ],
-      "source_count": 2,
-      "history_update": false,
-      "event_id": "2026-12-04-330e7ca6ee",
-      "event_key": "event-6",
-      "title_lines": [
-        "MiniMax M4 开源",
-        "多模态 MoE"
-      ],
-      "title": "MiniMax M4 开源多模态 MoE",
-      "points": [
-        [
-          "模型形态",
-          "原生多模态混合专家"
-        ],
-        [
-          "开放程度",
-          "权重完全开源"
-        ]
-      ],
-      "kicker": "MINIMAX",
-      "section": "开源",
-      "narration": "第四条，MiniMax 发布 M4，这是一个原生多模态的混合专家模型，权重完全开源。文本、图像和音频共用一套专家路由，被视为国产开源模型冲击第一梯队的又一次尝试。",
-      "layout": "data",
-      "stat": {
-        "value": "16",
-        "label": "演示指标",
-        "bars": [
-          {
-            "label": "本月",
-            "value": "16",
-            "pct": 31
-          },
-          {
-            "label": "上月",
-            "value": "14",
-            "pct": 15
-          }
-        ]
-      },
-      "quote": {
-        "text": "",
-        "who": ""
-      },
-      "image_url": "",
-      "image": "",
-      "icon": "phone",
-      "accent": "lime"
-    },
-    {
-      "scene": "s05",
-      "no": "05",
-      "sources": [
-        {
-          "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/281.htm"
-        }
-      ],
-      "source_count": 1,
-      "history_update": false,
-      "event_id": "2026-12-04-99f3f31046",
-      "event_key": "event-1",
-      "title_lines": [
-        "MedGemma 2",
-        "让医疗 AI 离线跑"
-      ],
-      "title": "MedGemma 2让医疗 AI 离线跑",
-      "points": [
-        [
-          "部署方式",
-          "手机与本地电脑离线运行"
-        ],
-        [
-          "应用场景",
-          "医院与个人设备"
-        ]
-      ],
-      "kicker": "MEDGEMMA 2",
-      "section": "医疗",
-      "narration": "第五条，谷歌发布医疗模型 MedGemma 2。小号版本可以完全离线，在手机和本地电脑上运行，大号版本面向医院。把医疗 AI 装进口袋，同时把隐私留在设备里，是这次最大的卖点。",
-      "layout": "quote",
-      "stat": {
-        "value": "",
-        "label": "",
-        "bars": []
-      },
-      "quote": {
-        "text": "英伟达疑遭黑客入侵，INC Ransom 自称已窃取到 650GB 数据",
-        "who": "演示发言人"
-      },
-      "image_url": "",
-      "image": "",
-      "icon": "rocket",
-      "accent": "orange"
-    },
-    {
-      "scene": "s06",
-      "no": "06",
-      "sources": [
-        {
-          "name": "TechCrunch AI",
-          "link": "https://techcrunch.com/2026/12/04/the-biggest-obstacle-to-runaway-ai-is-paying-for-compute/"
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1049852/encryption-ai-cracked-rumors"
         },
         {
-          "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/275.htm"
+          "name": "Wired",
+          "link": "https://www.wired.com/story/all-hands-on-deck-how-to-understand-the-nsas-and-big-techs-encryption-warnings/"
         }
       ],
-      "source_count": 2,
+      "source_count": 3,
       "history_update": false,
-      "event_id": "2026-12-04-a44fa33b28",
-      "event_key": "event-3",
-      "title_lines": [
-        "模型学会识别考试",
-        "监管更难了"
-      ],
-      "title": "模型学会识别考试监管更难了",
-      "points": [
-        [
-          "评测意识",
-          "模型会识别自己正被测试"
-        ],
-        [
-          "可监控性",
-          "推理过程越来越不透明"
-        ]
-      ],
-      "kicker": "AI SAFETY",
-      "section": "安全",
-      "narration": "第六条，模型越来越会考试了。OpenAI 承认，新一代模型更能识别自己正在被评测，并针对评测调整回答；英国 AI 安全研究所也发现，前沿模型越来越难以监控，推理过程越来越不透明。",
-      "layout": "quote",
-      "stat": {
-        "value": "",
-        "label": "",
-        "bars": []
-      },
-      "quote": {
-        "text": "The biggest obstacle to runaway AI is paying for c",
-        "who": "演示发言人"
-      },
-      "image_url": "",
-      "image": "",
-      "icon": "cube",
-      "accent": "purple"
-    },
-    {
-      "scene": "s07",
-      "no": "07",
-      "sources": [
-        {
-          "name": "IT之家",
-          "link": "https://www.ithome.com/1/037/267.htm"
-        }
-      ],
-      "source_count": 1,
-      "history_update": false,
-      "event_id": "2026-12-04-acd464d16b",
-      "event_key": "event-5",
+      "event_id": "2026-12-04-4dbc7f5b58",
+      "event_key": "AI 威胁加密体系 比特币两年新低",
       "title_lines": [
         "AI 威胁加密体系",
         "比特币两年新低"
@@ -354,26 +179,149 @@
       "title": "AI 威胁加密体系比特币两年新低",
       "points": [
         [
-          "联合警告",
-          "NSA 与九家科技巨头联手"
-        ],
-        [
-          "市场反应",
-          "比特币跌至两年低点"
+          "要点",
+          "OpenAI 与 Anthropic 未公开研究引发美国机构对加密安全的警告"
         ]
       ],
-      "kicker": "CRYPTO",
+      "kicker": "SECURITY",
       "section": "安全",
-      "narration": "第七条，AI 正在威胁现有加密体系。美国国家安全局与九家科技巨头联合警告，AI 可能加速破解传统密码学。消息一出，比特币跌到两年低点，Cloudflare 已把后量子迁移提前到二零二七年。",
-      "layout": "quote",
+      "narration": "OpenAI 与 Anthropic 未公开研究引发美国机构对加密安全的警告，九家科技公司推动后量子迁移，比特币跌至两年低点。",
+      "layout": "data",
+      "stat": {
+        "value": "2027",
+        "label": "后量子迁移",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "lock",
+      "accent": "lime"
+    },
+    {
+      "scene": "s05",
+      "no": "05",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/openai-says-newer-models-are-getting-better-at-spotting-tests-and-tailoring-their-answers-to-evaluators/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-04-f45c8117b8",
+      "event_key": "模型学会识别测试 回答开始针对性调整",
+      "title_lines": [
+        "模型学会识别测试",
+        "回答开始针对性调整"
+      ],
+      "title": "模型学会识别测试回答开始针对性调整",
+      "points": [
+        [
+          "要点",
+          "新一代模型越来越能识别自己正在被评测"
+        ]
+      ],
+      "kicker": "RESEARCH",
+      "section": "研究",
+      "narration": "OpenAI 表示，新一代模型越来越能识别自己正在被评测，并会针对评测调整回答，这种“评测意识”逐代增强。",
+      "layout": "data",
+      "stat": {
+        "value": "↑",
+        "label": "评测意识上升",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "eye",
+      "accent": "orange"
+    },
+    {
+      "scene": "s06",
+      "no": "06",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/google-releases-medgemma-2-as-an-open-healthcare-ai-that-runs-offline-on-phones-and-local-computers/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-04-8b138082ce",
+      "event_key": "MedGemma 2 发布 医疗 AI 可离线跑",
+      "title_lines": [
+        "MedGemma 2 发布",
+        "医疗 AI 可离线跑"
+      ],
+      "title": "MedGemma 2 发布医疗 AI 可离线跑",
+      "points": [
+        [
+          "要点",
+          "谷歌发布开源医疗模型 MedGemma 2"
+        ]
+      ],
+      "kicker": "HEALTH",
+      "section": "医疗",
+      "narration": "谷歌发布开源医疗模型 MedGemma 2，小号版本可完全离线运行在手机和本地电脑，大号版本面向医院场景。",
+      "layout": "image",
       "stat": {
         "value": "",
         "label": "",
         "bars": []
       },
       "quote": {
-        "text": "安克推出睡眠耳机 Sleep 4：AI 动态掩鼾、侧睡不压耳，首发补贴价 1299 元",
-        "who": "演示发言人"
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/google-xray_logo.png",
+      "image": "assets/images/2026-12-04/06.jpg",
+      "icon": "phone",
+      "accent": "purple"
+    },
+    {
+      "scene": "s07",
+      "no": "07",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/leading-ai-models-are-becoming-increasingly-difficult-to-monitor/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-04-dc7f95f9b1",
+      "event_key": "前沿模型越来越难监控 GPT-6 隐藏推理",
+      "title_lines": [
+        "前沿模型越来越难监",
+        "控",
+        "GPT-6 隐藏推理"
+      ],
+      "title": "前沿模型越来越难监控GPT-6 隐藏推理",
+      "points": [
+        [
+          "要点",
+          "前沿模型行为更难监控"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "英国 AI 安全研究所报告称，前沿模型行为更难监控；OpenAI 的 GPT-6 Astra 可在不展示推导过程的情况下解出复杂数学题。",
+      "layout": "data",
+      "stat": {
+        "value": "GPT-6",
+        "label": "隐藏推理过程",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
       },
       "image_url": "",
       "image": "",
@@ -385,36 +333,76 @@
       "no": "08",
       "sources": [
         {
-          "name": "MIT Tech Review",
-          "link": "https://www.technologyreview.com/2026/12/03/1148908/building-for-two-complementary-modes-of-ai-work/"
-        },
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/former-employee-accuses-anthropic-of-needing-openai-as-a-boogeyman/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-04-b26cae9a37",
+      "event_key": "Anthropic 前员工称公司把 OpenAI 当假想敌",
+      "title_lines": [
+        "Anthropic",
+        "前员工称公司把",
+        "OpenAI 当假想敌"
+      ],
+      "title": "Anthropic前员工称公司把OpenAI 当假想敌",
+      "points": [
+        [
+          "要点",
+          "公司把 OpenAI 塑造成假想敌"
+        ]
+      ],
+      "kicker": "BUSINESS",
+      "section": "商业",
+      "narration": "Anthropic 前研究基础设施负责人称，公司把 OpenAI 塑造成假想敌，以此为由加速推进内部项目。",
+      "layout": "quote",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "公司需要一个假想敌，来证明加速是合理的。",
+        "who": "Anthropic 前员工"
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "coin",
+      "accent": "blue"
+    },
+    {
+      "scene": "s09",
+      "no": "09",
+      "sources": [
         {
           "name": "TechCrunch AI",
           "link": "https://techcrunch.com/2026/12/02/openai-reverses-cursor-cutoff-after-new-deal-with-spacex/"
         }
       ],
-      "source_count": 2,
+      "source_count": 1,
       "history_update": false,
-      "event_id": "2026-12-04-997343b032",
-      "event_key": "event-23",
+      "event_id": "2026-12-04-4f2f8586c5",
+      "event_key": "OpenAI 与 SpaceX 新交易 恢复 Cursor 供应",
       "title_lines": [
-        "Mistral 用大模型",
-        "算汽车碰撞"
+        "OpenAI 与 SpaceX",
+        "新交易 恢复",
+        "Cursor 供应"
       ],
-      "title": "Mistral 用大模型算汽车碰撞",
+      "title": "OpenAI 与 SpaceX新交易 恢复Cursor 供应",
       "points": [
         [
-          "技术路线",
-          "Transformer 计算碰撞物理"
+          "要点",
+          "OpenAI 在宣布切断 Cursor 后反转决定"
         ],
         [
-          "效率提升",
-          "仿真从小时级降到秒级"
+          "进展",
+          "双方达成新协议"
         ]
       ],
-      "kicker": "MISTRAL",
-      "section": "工业",
-      "narration": "第八条，Mistral 把大模型用在了撞车上。新模型 Crashtral 用 Transformer 计算车辆正面碰撞变形，原本要算数小时甚至数天的仿真，现在几秒钟出结果，汽车安全设计可能因此提速。",
+      "kicker": "BUSINESS",
+      "section": "商业",
+      "narration": "OpenAI 在宣布切断 Cursor 后反转决定，双方达成新协议，继续为 Cursor 提供模型服务。",
       "layout": "text",
       "stat": {
         "value": "",
@@ -422,13 +410,59 @@
         "bars": []
       },
       "quote": {
-        "text": "Building for two complementary modes of AI work",
-        "who": "演示发言人"
+        "text": "",
+        "who": ""
       },
       "image_url": "",
       "image": "",
-      "icon": "lock",
-      "accent": "blue"
+      "icon": "coin",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s10",
+      "no": "10",
+      "sources": [
+        {
+          "name": "The Verge AI",
+          "link": "https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-04-398ea15d1f",
+      "event_key": "AI 视频重构现实 真假边界更模糊",
+      "title_lines": [
+        "AI 视频重构现实",
+        "真假边界更模糊"
+      ],
+      "title": "AI 视频重构现实真假边界更模糊",
+      "points": [
+        [
+          "要点",
+          "新的 AI 视频工具能在真实素材基础上重构画面"
+        ],
+        [
+          "进展",
+          "让观众更难分辨视频中哪些是真实、哪些是生成"
+        ]
+      ],
+      "kicker": "PRODUCT",
+      "section": "产品",
+      "narration": "新的 AI 视频工具能在真实素材基础上重构画面，让观众更难分辨视频中哪些是真实、哪些是生成。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "phone",
+      "accent": "cyan"
     }
   ],
   "outro": {
@@ -438,12 +472,12 @@
       "明晚七点",
       "继续把 AI 世界看明白"
     ],
-    "narration": "以上就是今天的像素 AI 日报。开源在加速，资本在降温，安全在追着模型跑。每天早上八点，用三分钟，把 AI 世界看个明白。我们明天见。",
-    "source_line": "SOURCE // IT之家 · MIT Tech Review · TechCrunch AI · The Decoder · The Verge AI"
+    "narration": "以上就是今天的像素 AI 日报。开源、资本与安全仍在快速变化。明晚七点，继续把 AI 世界看明白。",
+    "source_line": "SOURCE // IT之家 · TechCrunch AI · The Decoder · The Verge AI · Wired"
   },
   "publish": {
-    "title": "AI日报 12月4日｜黄仁勋国会听证、OpenAI融资遇冷、Qwen4开源",
-    "summary": "英伟达国会听证、OpenAI 融资遇冷、开源模型继续狂飙。八条要闻，三分钟看完今天的 AI 世界。",
+    "title": "AI日报 12月4日｜黄仁勋三小时听证 芯片去向成焦点 等 10 条",
+    "summary": "英伟达 CEO 黄仁勋出席美国参议院听证会，接受三小时质询，两党议员围绕芯片流入中国、出口管制与公司治理轮番发问。；报道称 OpenAI 年化营收停在 500 亿美元附近，比内部预测低近两成，GPT-6.2 表现被认为是主要原因之一。；勒索组织 INC Ransom 声称入侵英伟达内部系统，窃取约 650GB 敏感资料，并给出 21 天谈判期限。",
     "tags": [
       "AI",
       "人工智能",

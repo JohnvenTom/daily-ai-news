@@ -49,6 +49,15 @@ def provider_name(explicit: str | None = None) -> str:
     return explicit or os.environ.get("DAILY_AI_LLM_PROVIDER") or config()["llm"]["default"]
 
 
+def available(provider: str | None = None) -> bool:
+    """True when the provider can run (mock, or a real key is configured)."""
+    name = provider_name(provider)
+    prov = config()["llm"]["providers"].get(name, {})
+    if prov.get("kind") in ("mock", "heuristic"):
+        return True
+    return bool(os.environ.get(prov.get("api_key_env", ""), "").strip())
+
+
 def _extract_json(text: str):
     text = text.strip()
     text = re.sub(r"^```(?:json)?\s*|```$", "", text, flags=re.MULTILINE).strip()

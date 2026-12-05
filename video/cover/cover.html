@@ -8,17 +8,26 @@
 html, body { width:1146px; height:717px; overflow:hidden; background:#0d0f26; color:#f4f1ff; font-family:"Fusion Pixel"; }
 #cover { position:relative; width:1146px; height:717px; overflow:hidden; }
 .chk { position:absolute; inset:0; background-image:repeating-linear-gradient(0deg,rgba(244,241,255,.04) 0 10px,transparent 10px 20px),repeating-linear-gradient(90deg,rgba(244,241,255,.03) 0 10px,transparent 10px 20px); }
-.ghost { position:absolute; right:-20px; top:-60px; font-size:340px; color:#ffd93d; opacity:.1; line-height:1; }
-.bar { position:absolute; left:-40px; right:-40px; bottom:84px; height:86px; background:#ffd93d; opacity:.16; transform:rotate(-3deg); }
-.top { position:absolute; top:40px; left:56px; right:56px; display:flex; justify-content:space-between; font-size:24px; color:#9d98c7; letter-spacing:.12em; }
+.ghost { position:absolute; right:-30px; bottom:-60px; font-size:300px; color:#ffd93d; opacity:.08; line-height:1; letter-spacing:-.03em; }
+.band { position:absolute; left:-80px; top:420px; width:1400px; height:110px; background:#ffd93d; opacity:.13; transform:rotate(-4deg); }
+.stars i { position:absolute; width:12px; height:12px; background:#ffd93d; opacity:.55; }
+.top { position:absolute; top:34px; left:48px; right:48px; display:flex; justify-content:space-between; font-size:22px; color:#9d98c7; letter-spacing:.14em; }
 .top b { color:#ffd93d; font-weight:400; }
-h1 { position:absolute; left:56px; top:150px; display:flex; flex-direction:column; gap:14px; }
-.cv-line { font-size:72px; line-height:1.2; text-shadow:6px 6px 0 #050614; max-width:1030px; }
-.sub { position:absolute; left:56px; top:440px; display:flex; gap:14px; }
-.chip { background:#4de8ff; color:#050614; border:3px solid #050614; box-shadow:5px 5px 0 #050614; padding:8px 14px; font-size:22px; }
-.chip.p { background:#9d8cff; }
-.bottom { position:absolute; left:0; right:0; bottom:0; height:64px; background:#050614; border-top:3px solid #ffd93d; display:flex; align-items:center; padding:0 40px; font-size:22px; color:#9d98c7; letter-spacing:.14em; }
-.stars i { position:absolute; width:12px; height:12px; background:#ffd93d; opacity:.5; }
+.left { position:absolute; left:48px; top:98px; width:520px; }
+.brand { font-size:74px; line-height:1.12; letter-spacing:.02em; text-shadow:6px 6px 0 #050614; }
+.date { margin-top:10px; font-size:132px; line-height:.95; letter-spacing:.01em; text-shadow:10px 10px 0 #ff5bd0; font-variant-numeric:tabular-nums; }
+.chips { display:flex; gap:12px; margin-top:26px; }
+.chip { background:#4de8ff; color:#050614; border:3px solid #050614; box-shadow:5px 5px 0 #050614; padding:8px 14px 10px; font-size:22px; }
+.chip.alt { background:#a8ff5b; }
+.sub { margin-top:20px; font-size:20px; color:#9d98c7; letter-spacing:.14em; }
+.cards { position:absolute; right:44px; top:96px; width:520px; display:flex; flex-direction:column; gap:16px; }
+.card { display:flex; gap:14px; align-items:center; background:#151a3c; border:3px solid #050614; box-shadow:7px 7px 0 #050614; padding:14px 16px; min-height:116px; }
+.num { font-size:54px; line-height:1; min-width:76px; text-shadow:4px 4px 0 #050614; font-variant-numeric:tabular-nums; }
+.card-body { min-width:0; }
+.cat { font-size:18px; letter-spacing:.14em; margin-bottom:4px; }
+.t { font-size:34px; line-height:1.24; color:#f4f1ff; }
+.bottom { position:absolute; left:0; right:0; bottom:0; height:58px; background:#050614; border-top:3px solid #ffd93d; display:flex; align-items:center; justify-content:space-between; padding:0 40px; font-size:20px; color:#9d98c7; letter-spacing:.12em; }
+.bottom b { color:#ffd93d; font-weight:400; }
 </style>
 <script src="../vendor/gsap.min.js"></script>
 </head>
@@ -26,14 +35,41 @@ h1 { position:absolute; left:56px; top:150px; display:flex; flex-direction:colum
 <div id="cover" data-composition-id="cover" data-width="1146" data-height="717" data-start="0" data-duration="0.2">
   <div class="chk"></div><div class="ghost">AI</div>
   <div class="stars">
-    <i style="left:120px;top:110px"></i><i style="left:980px;top:150px;width:18px;height:18px"></i>
-    <i style="left:880px;top:520px"></i><i style="left:420px;top:600px;width:16px;height:16px"></i>
+    <i style="left:120px;top:70px"></i><i style="left:980px;top:80px;width:16px;height:16px"></i>
+    <i style="left:860px;top:600px"></i><i style="left:400px;top:620px;width:15px;height:15px"></i>
   </div>
-  <div class="bar"></div>
-  <div class="top"><span><b>PIXEL</b> AI DAILY</span><span>2026.12.04 · EP.012</span></div>
-  <h1><span class="cv-line">黄仁勋三小时听证芯片去向成焦</span><span class="cv-line">OpenAI 融资遇冷泡沫开</span></h1>
-  <div class="sub"><span class="chip">8 条要闻</span><span class="chip p">每天 19:00</span></div>
-  <div class="bottom">像素 AI 日报 · 三分钟看懂今天的 AI 世界</div>
+  <div class="band"></div>
+  <div class="top"><span><b>PIXEL</b> AI DAILY</span><span>2026.12.04 / FRI · EP.012</span></div>
+  <div class="left">
+    <div class="brand"><span style="color:#ffd93d">像</span><span style="color:#4de8ff">素</span> <span style="color:#a8ff5b">A</span><span style="color:#ff9a4d">I</span> <span style="color:#4d9bff">日</span><span style="color:#ff5d6c">报</span></div>
+    <div class="date">12.04</div>
+    <div class="chips"><span class="chip">10 条要闻</span><span class="chip alt">每天 19:00</span></div>
+    <div class="sub">DEEP BRIEF · PIXEL AI DAILY</div>
+  </div>
+  <div class="cards">
+      <div class="card">
+        <span class="num" style="color:#ffd93d">01</span>
+        <div class="card-body">
+          <div class="cat" style="color:#ffd93d">商业</div>
+          <div class="t">黄仁勋三小时听证</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="num" style="color:#4de8ff">02</span>
+        <div class="card-body">
+          <div class="cat" style="color:#4de8ff">商业</div>
+          <div class="t">OpenAI 营收不及预期</div>
+        </div>
+      </div>
+      <div class="card">
+        <span class="num" style="color:#ff5bd0">03</span>
+        <div class="card-body">
+          <div class="cat" style="color:#ff5bd0">安全</div>
+          <div class="t">英伟达疑遭黑客入侵</div>
+        </div>
+      </div>
+  </div>
+  <div class="bottom"><span><b>PIXEL</b> AI DAILY · 今天的 AI 世界，三分钟看明白</span><span>VOL.012</span></div>
 </div>
 <script>window.__timelines = window.__timelines || {}; window.__timelines["cover"] = gsap.timeline({ paused: true });</script>
 </body>
