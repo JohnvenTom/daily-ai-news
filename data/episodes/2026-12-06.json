@@ -1,0 +1,518 @@
+{
+  "id": "2026-12-06",
+  "series": "PIXEL AI DAILY",
+  "series_cn": "像素 AI 日报",
+  "date_cn": "12月6日",
+  "date_short": "2026.12.06",
+  "weekday": "SUN",
+  "episode_no": "EP.014",
+  "intro": {
+    "scene": "intro",
+    "kicker": "DAILY BRIEF",
+    "title_lines": [
+      "像素 AI 日报",
+      "12.06"
+    ],
+    "narration": "晚上好，今天是12月6日，这里是像素 AI 日报。本期共 10 条要闻。先看三条重点：OpenAI 与 Anthropic 联合警告：未发布模型发现加密漏洞；OpenAI 模型或推翻广义庞加莱猜想，证明待验证；MiniMax 自评 M4 仅 50 分，用 MSA 降低 HBM 依赖。下面逐条展开。",
+    "highlights": [
+      {
+        "category": "安全",
+        "title": "OpenAI 与 Anthropic 联合警告：未发布模型发现加密漏洞",
+        "cid": "c01"
+      },
+      {
+        "category": "研究",
+        "title": "OpenAI 模型或推翻广义庞加莱猜想，证明待验证",
+        "cid": "c02"
+      },
+      {
+        "category": "模型",
+        "title": "MiniMax 自评 M4 仅 50 分，用 MSA 降低 HBM 依赖",
+        "cid": "c03"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "scene": "s01",
+      "no": "01",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "link": "https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/"
+        },
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/openai-and-anthropic-confirm-unreleased-ai-models-found-weak-spots-in-internet-encryption-prompting-a-mid-2027-upgrade/"
+        },
+        {
+          "name": "The Verge AI",
+          "link": "https://www.theverge.com/ai-artificial-intelligence/1050928/openai-anthropic-weaknesses-internet-cryptography"
+        },
+        {
+          "name": "Hacker News",
+          "link": "https://www.anthropic.com/news/joint-statement-cryptography"
+        },
+        {
+          "name": "Wired",
+          "link": "https://www.wired.com/story/ai-vagueposting-is-fueling-encryption-panic/"
+        }
+      ],
+      "source_count": 5,
+      "history_update": true,
+      "event_id": "2026-12-04-4dbc7f5b58",
+      "event_key": "OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’",
+      "title_lines": [
+        "OpenAI 与 Anthropic",
+        "联合警告：未发布",
+        "模型发现加密漏洞"
+      ],
+      "title": "OpenAI 与 Anthropic 联合警告：未发布模型发现加密漏洞",
+      "points": [
+        [
+          "要点",
+          "OpenAI 与 Anthropic 首次联合确认"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "OpenAI 与 Anthropic 首次联合确认，两家尚未发布的模型在互联网加密体系中发现了弱点，并已向美国政府披露。双方计划在 2027 年年中前把自家系统迁移到 NIST 后量子标准，受影响算法暂未公开。",
+      "layout": "data",
+      "stat": {
+        "value": "2027",
+        "label": "后量子迁移截止",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "lock",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s02",
+      "no": "02",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-d3b84be0f3",
+      "event_key": "An OpenAI model could close a chapter in mathematics spanning more than a century if its claimed proof holds up",
+      "title_lines": [
+        "OpenAI 模型或",
+        "推翻广义庞加莱",
+        "猜想，证明待验证"
+      ],
+      "title": "OpenAI 模型或推翻广义庞加莱猜想，证明待验证",
+      "points": [
+        [
+          "要点",
+          "OpenAI 的一个模型据称推翻了广义庞加莱猜想"
+        ]
+      ],
+      "kicker": "RESEARCH",
+      "section": "研究",
+      "narration": "OpenAI 的一个模型据称推翻了广义庞加莱猜想，其中一条证明路径已在 Lean 中完成形式化验证。Anthropic 研究员 Levent Alpöge 据称得到类似结果，最终结论仍待数学界确认。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/poincare_proof.png",
+      "image": "assets/images/2026-12-06/02.jpg",
+      "icon": "eye",
+      "accent": "cyan"
+    },
+    {
+      "scene": "s03",
+      "no": "03",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/750.htm"
+        },
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/719.htm"
+        }
+      ],
+      "source_count": 2,
+      "history_update": true,
+      "event_id": "2026-12-05-30175f1c23",
+      "event_key": "闫俊杰：MiniMax 发明了稀疏注意力机制 MSA",
+      "title_lines": [
+        "MiniMax 自评 M4",
+        "仅 50 分，用 MSA",
+        "降低 HBM 依赖"
+      ],
+      "title": "MiniMax 自评 M4 仅 50 分，用 MSA 降低 HBM 依赖",
+      "points": [
+        [
+          "要点",
+          "M4 是国内最好模型但内部评分只有 50 分"
+        ]
+      ],
+      "kicker": "MODEL",
+      "section": "模型",
+      "narration": "MiniMax 创始人闫俊杰在伙伴日表示，M4 是国内最好模型但内部评分只有 50 分。为应对 HBM 短缺，公司发明稀疏注意力 MSA 并把 KV 缓存放到 SSD；开源视频模型 H3 四个月下载量突破 2 亿次。",
+      "layout": "data",
+      "stat": {
+        "value": "2 亿",
+        "label": "H3 四个月下载",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "cube",
+      "accent": "magenta"
+    },
+    {
+      "scene": "s04",
+      "no": "04",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/721.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-c94111aaa1",
+      "event_key": "摩尔线程交付 2 万卡全功能 GPU 刷新单体纪录，集群点亮用于大模型训练",
+      "title_lines": [
+        "摩尔线程交付 2 万卡",
+        "GPU，单体智算集群点亮"
+      ],
+      "title": "摩尔线程交付 2 万卡 GPU，单体智算集群点亮",
+      "points": [
+        [
+          "要点",
+          "摩尔线程宣布 2 万卡 MTT S5000 全功能 GPU 订单已全部交付"
+        ]
+      ],
+      "kicker": "CHIP",
+      "section": "芯片",
+      "narration": "摩尔线程宣布 2 万卡 MTT S5000 全功能 GPU 订单已全部交付，用于客户主导建设的大型智算集群。集群已全部上架点亮，后续主要用于大模型训练，创下其单体智算集群最大规模交付纪录。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/2cc29b62-18f1-4654-9548-1d19325c6b90.png",
+      "image": "assets/images/2026-12-06/04.jpg",
+      "icon": "chip",
+      "accent": "lime"
+    },
+    {
+      "scene": "s05",
+      "no": "05",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/720.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-8fa532240b",
+      "event_key": "马斯克：Colossus 2 数据中心 IT 电力容量将在约 30 天内翻倍",
+      "title_lines": [
+        "马斯克：Colossus",
+        "2 电力容量 30",
+        "天内翻倍至 2.5GW"
+      ],
+      "title": "马斯克：Colossus 2 电力容量 30 天内翻倍至 2.5GW",
+      "points": [
+        [
+          "要点",
+          "达到约 2.5 吉瓦"
+        ]
+      ],
+      "kicker": "INDUSTRY",
+      "section": "工业",
+      "narration": "马斯克称 SpaceX 的 Colossus 2 数据中心 IT 电力容量将在约 30 天内翻倍，达到约 2.5 吉瓦。该中心目前以 1246 兆瓦位居全球 AI 数据中心第一，超过亚马逊和 OpenAI 的相关园区。",
+      "layout": "data",
+      "stat": {
+        "value": "2.5GW",
+        "label": "Colossus 2 目标容量",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "car",
+      "accent": "orange"
+    },
+    {
+      "scene": "s06",
+      "no": "06",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "link": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/"
+        },
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/youtube-cuts-fully-ai-songs-from-music-subscription-payouts-and-adds-voice-mimicry-detection-for-artists/"
+        }
+      ],
+      "source_count": 2,
+      "history_update": false,
+      "event_id": "2026-12-06-eca9a86933",
+      "event_key": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "title_lines": [
+        "YouTube 将“纯 AI”",
+        "歌曲移出订阅分成"
+      ],
+      "title": "YouTube 将“纯 AI”歌曲移出订阅分成",
+      "points": [
+        [
+          "要点",
+          "YouTube 宣布不再把完全由 AI 生成的歌曲计入音乐订阅分成"
+        ]
+      ],
+      "kicker": "BUSINESS",
+      "section": "商业",
+      "narration": "YouTube 宣布不再把完全由 AI 生成的歌曲计入音乐订阅分成，让收入更多流向真人创作者。平台同时为参与计划的艺人上线 AI 仿声检测工具，但没有下架或完全取消 AI 音乐的变现资格。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/05/youtube_logo_slide.png",
+      "image": "assets/images/2026-12-06/06.jpg",
+      "icon": "coin",
+      "accent": "purple"
+    },
+    {
+      "scene": "s07",
+      "no": "07",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-17fb62e72f",
+      "event_key": "Chinese AI developers target Google's Gemini 4 for distillation after Anthropic and OpenAI lock down their models",
+      "title_lines": [
+        "中国 AI 团队",
+        "转向蒸馏谷歌",
+        "Gemini 4"
+      ],
+      "title": "中国 AI 团队转向蒸馏谷歌 Gemini 4",
+      "points": [
+        [
+          "要点",
+          "据 The Information 报道"
+        ],
+        [
+          "进展",
+          "在 OpenAI 与 Anthropic 收紧最新模型防护后"
+        ]
+      ],
+      "kicker": "MODEL",
+      "section": "模型",
+      "narration": "据 The Information 报道，在 OpenAI 与 Anthropic 收紧最新模型防护后，中国 AI 开发者越来越多地把谷歌 Gemini 4 Carbon 和 Gemini 4 Neon 作为蒸馏目标。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "cube",
+      "accent": "red"
+    },
+    {
+      "scene": "s08",
+      "no": "08",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/doordash-confirms-hackers-used-ai-tools-to-breach-customer-data-across-four-countries/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-a3edb9a027",
+      "event_key": "Doordash confirms hackers used AI tools to breach customer data across four countries",
+      "title_lines": [
+        "DoorDash 确认",
+        "黑客借 AI 工具入",
+        "侵四国用户数据"
+      ],
+      "title": "DoorDash 确认黑客借 AI 工具入侵四国用户数据",
+      "points": [
+        [
+          "要点",
+          "姓名、邮箱和配送地址被泄露"
+        ],
+        [
+          "进展",
+          "支付数据未受影响"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "DoorDash 披露一起数据泄露：黑客使用 AI 工具获取美国、加拿大、澳大利亚和新西兰用户数据，姓名、邮箱和配送地址被泄露，支付数据未受影响。公司计划扩大自身 AI 漏洞挖掘作为回应。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "lock",
+      "accent": "blue"
+    },
+    {
+      "scene": "s09",
+      "no": "09",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-92b553f046",
+      "event_key": "A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web",
+      "title_lines": [
+        "Ai2 用 17.52 美",
+        "元搭“迷你互联网”",
+        "训练调研智能体"
+      ],
+      "title": "Ai2 用 17.52 美元搭“迷你互联网”训练调研智能体",
+      "points": [
+        [
+          "要点",
+          "Ai2 用不到 20 美元搭建了一个搜索环境"
+        ]
+      ],
+      "kicker": "RESEARCH",
+      "section": "研究",
+      "narration": "Ai2 用不到 20 美元搭建了一个搜索环境，用来训练调研智能体 DR Tulu 2，替代商业搜索 API。该模型只有 40 亿参数，却在 10 项测试中 9 项胜过更大的开源对手，仅落后于体积大 100 倍的 Qwen3.5-397B。",
+      "layout": "data",
+      "stat": {
+        "value": "$17.52",
+        "label": "训练环境搭建成本",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "eye",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s10",
+      "no": "10",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/037/713.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-06-dc0ad74495",
+      "event_key": "小鹏悠游 Robotaxi 本月正式对公众开放，获 L4 级自动驾驶示范运营资质",
+      "title_lines": [
+        "小鹏 Robotaxi",
+        "本月对公众开放，",
+        "已获 L4 资质"
+      ],
+      "title": "小鹏 Robotaxi 本月对公众开放，已获 L4 资质",
+      "points": [
+        [
+          "要点",
+          "小鹏宣布 Robotaxi 本月正式面向公众开放"
+        ]
+      ],
+      "kicker": "PRODUCT",
+      "section": "产品",
+      "narration": "小鹏宣布 Robotaxi 本月正式面向公众开放，已获 L4 级自动驾驶示范运营资质。从主驾有人路测到主驾无人路测仅用 8 个月，公司计划 2026 年底在部分区域开启主驾无人示范运营。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/10/3ef17252-f69d-4894-aa00-c68f5e671cec.jpg",
+      "image": "assets/images/2026-12-06/10.jpg",
+      "icon": "phone",
+      "accent": "cyan"
+    }
+  ],
+  "outro": {
+    "scene": "outro",
+    "kicker": "TOMORROW 19:00",
+    "title_lines": [
+      "明晚七点",
+      "继续把 AI 世界看明白"
+    ],
+    "narration": "以上就是今天的像素 AI 日报。开源、资本与安全仍在快速变化。明晚七点，继续把 AI 世界看明白。",
+    "source_line": "SOURCE // Hacker News · IT之家 · TechCrunch AI · The Decoder · The Verge AI · Wired"
+  },
+  "publish": {
+    "title": "AI日报 12月6日｜OpenAI 与 Anthropic 联合警告： 等 10 条",
+    "summary": "OpenAI 与 Anthropic 首次联合确认，两家尚未发布的模型在互联网加密体系中发现了弱点，并已向美国政府披露。；OpenAI 的一个模型据称推翻了广义庞加莱猜想，其中一条证明路径已在 Lean 中完成形式化验证。Anthropic ；MiniMax 创始人闫俊杰在伙伴日表示，M4 是国内最好模型但内部评分只有 50 分。为应对 HBM 短缺，公司发明稀",
+    "tags": [
+      "AI",
+      "人工智能",
+      "大模型",
+      "AI日报",
+      "科技"
+    ]
+  }
+}
