@@ -139,20 +139,25 @@ def _clauses(text: str) -> list[str]:
     return out
 
 
-def _narration(summary: str) -> str:
+DANGLING = ("称", "表示", "显示", "指出", "认为", "说", "宣布", "发布", "计划", "预计", "警告", "要求", "后", "时", "之后", "之前")
+
+
+def _narration(summary: str, max_chars: int = 118) -> str:
     text = (summary or "").strip()
     if text and text[-1] not in "。！？.!?":
         text += "。"
-    if len(text) <= 120:
+    if len(text) <= max_chars:
         return text
     clauses = _clauses(text)
     out = ""
     for clause in clauses:
         candidate = f"{out}，{clause}" if out else clause
-        if len(candidate) > 118:
+        if out and len(candidate) > max_chars:
+            if out.endswith(DANGLING):
+                out = candidate
             break
         out = candidate
-    return (out + "。") if out else text[:118] + "。"
+    return (out + "。") if out else text[:max_chars] + "。"
 
 def _pick_highlights(selected: list[dict], count: int = 3) -> list[dict]:
     ordered = sorted(selected, key=lambda x: -float(x.get("heat") or 0))
@@ -191,6 +196,7 @@ def _pick_highlights(selected: list[dict], count: int = 3) -> list[dict]:
 def _local_draft(date: str, selected: list[dict]) -> dict:
     """Template writer used when no LLM key is configured (real summaries, no fabrication)."""
     day = datetime.strptime(date, "%Y-%m-%d")
+    max_chars = int(config()["content"].get("narration_max_chars", 118))
     stories = []
     for item in selected:
         title = item.get("title") or item.get("title_cn") or item.get("title_original", "")
@@ -216,20 +222,17 @@ def _local_draft(date: str, selected: list[dict]) -> dict:
             "section": cat,
             "title_lines": lines,
             "points": points,
-            "narration": _narration(summary),
+            "narration": _narration(summary, max_chars),
         })
     first = (selected[0].get("title_cn") or selected[0].get("title_original", ""))[:24] if selected else ""
     highlights = _pick_highlights(selected)
-    lead = "；".join(h["title"] for h in highlights)
-    intro_narration = f"晚上好，今天是{day.month}月{day.day}日，这里是像素 AI 日报。本期共 {len(selected)} 条要闻。"
-    if lead:
-        intro_narration += f"先看三条重点：{lead}。下面逐条展开。"
-    else:
-        intro_narration += "我们直接开始。"
+    intro_narration = f"{day.month}月{day.day}日像素 AI 日报，本期 {len(selected)} 条。先看三条重点，下面快速展开。"
+    if not highlights:
+        intro_narration = f"{day.month}月{day.day}日像素 AI 日报，本期 {len(selected)} 条，我们直接开始。"
     return {
         "intro": {"narration": intro_narration},
         "stories": stories,
-        "outro": {"narration": "以上就是今天的像素 AI 日报。开源、资本与安全仍在快速变化。明晚七点，继续把 AI 世界看明白。"},
+        "outro": {"narration": "以上就是今天的像素 AI 日报。明晚七点见。"},
         "publish": {
             "title": f"AI日报 {day.month}月{day.day}日｜{first} 等 {len(selected)} 条",
             "summary": "；".join(s[:60] for s in (x["narration"] for x in stories[:3])),
@@ -246,8 +249,8 @@ PROMPT = """今天是 {date}。以下是用户手动筛选、按播放顺序排�
 请写今天的日报脚本。数字必须写成中文读法（如“三百五十亿”“二零二七年”），不要出现 35B、E4B 这类缩写；英文模型名保留。
 
 输出 JSON：
-{{"intro":{{"narration":"60-100 字开场，先用一句话总括“今日重点”中的事件，再带出共 {count} 条消息"}},
-"stories":[{{"kicker":"英文栏目词，全大写","section":"2 字分类","title_lines":["第一行","第二行"],"points":[["标签","说明"]],"narration":"60-100 字口播稿"}}],
+{{"intro":{{"narration":"40-70 字开场，用一句话总括“今日重点”中的事件，再带出共 {count} 条消息"}},
+"stories":[{{"kicker":"英文栏目词，全大写","section":"2 字分类","title_lines":["第一行","第二行"],"points":[["标签","说明"]],"narration":"45-70 字口播稿，一句话讲清，节奏快"}}],
 "outro":{{"narration":"50-70 字收尾，概括趋势并提示明晚七点更新"}},
 "publish":{{"title":"不超过 80 字的 B 站标题，含日期与 2 个亮点","summary":"80-120 字简介","tags":["AI","人工智能","大模型","AI日报","科技"]}}}}
 

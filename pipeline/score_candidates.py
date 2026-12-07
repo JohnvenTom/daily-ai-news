@@ -264,12 +264,14 @@ def rank_heat(events: list[dict], provider: str | None) -> dict[str, float]:
 
 
 CATEGORY_RULES = [
-    ("安全", ["安全", "加密", "黑客", "泄露", "投诉", "breach", "security", "encryption", "hack"]),
-    ("芯片", ["芯片", "gpu", "nvidia", "台积电", "hbm", "算力", "chip", "半导体"]),
+    ("安全", ["安全", "加密", "黑客", "泄露", "投诉", "breach", "security", "encryption", "cryptography", "hack", "quantum", "量子", "后量子", "bitcoin", "比特币", "vulnerabilit"]),
+    ("芯片", ["芯片", "gpu", "nvidia", "台积电", "hbm", "算力", "chip", "半导体", "摩尔线程", "moore threads", "封装", "socamm"]),
     ("医疗", ["医疗", "health", "drug", "制药", "临床", "medicine"]),
+    ("工业", ["robotaxi", "自动驾驶", "autonomous", "工业", "制造", "工厂", "数据中心", "data center"]),
+    ("商业", ["融资", "ipo", "营收", "revenue", "收购", "acquisition", "deal", "资本", "订阅", "subscription", "payout", "分成", "广告"]),
     ("开源", ["开源", "open source", "权重", "weights"]),
-    ("研究", ["研究", "论文", "research", "实验", "benchmark", "model"]),
-    ("商业", ["融资", "ipo", "营收", "revenue", "收购", "acquisition", "deal", "资本"]),
+    ("研究", ["研究", "论文", "research", "实验", "benchmark", "arxiv", "study", "mathematics", "conjecture", "proof", "数学", "猜想", "记忆", "agent memory"]),
+    ("模型", ["模型", "model", "llm", "distillation", "蒸馏"]),
     ("产品", ["发布", "推出", "browser", "工具", "app", "设备", "launch", "tool"]),
 ]
 HOT_ENTITIES = {
@@ -298,6 +300,51 @@ def _sim(a: str, b: str) -> float:
     if not ca or not cb:
         return 0.0
     return len(ca & cb) / len(ca | cb)
+
+
+ENTITIES = [
+    "openai", "anthropic", "claude", "gpt", "chatgpt", "gemini", "google", "deepseek", "qwen", "alibaba",
+    "kimi", "moonshot", "minimax", "mistral", "meta", "llama", "microsoft", "apple", "amazon", "nvidia",
+    "jensen", "tesla", "musk", "spacex", "colossus", "xpeng", "小鹏", "baidu", "bytedance", "字节", "tencent",
+    "腾讯", "douyin", "抖音", "youtube", "doordash", "ai2", "摩尔线程", "moore threads", "hugging face",
+    "intel", "amd", "samsung", "sk hynix", "苹果", "谷歌", "微软", "英伟达", "阿里", "百度", "华为", "字节跳动", "闫俊杰",
+]
+TOPICS = {
+    "crypto": ["cryptography", "encryption", "encrypted", "quantum", "crypto", "bitcoin", "rsa", "pqc", "加密", "后量子", "量子", "比特币"],
+    "event": ["伙伴日", "发布会", "大会", "summit", "keynote", "interview", "访谈", "announce"],
+    "agent": ["agent", "agentic", "智能体", "memory", "记忆"],
+    "robot": ["robotaxi", "autonomous", "self-driving", "自动驾驶", "robot", "机器人"],
+    "video": ["video", "视频", "sora"],
+    "chip": ["gpu", "hbm", "chip", "芯片", "半导体", "封装", "算力", "data center", "数据中心"],
+    "policy": ["congress", "senate", "parliament", "testimony", "hearing", "听证", "议会", "国会", "regulation", "监管", "立法"],
+    "money": ["revenue", "funding", "ipo", "营收", "融资", "估值", "investment", "投资", "payout", "分成", "subscription", "订阅"],
+    "breach": ["breach", "hack", "leak", "泄露", "攻击", "attack"],
+    "model": ["frontier model", "new model", "蒸馏", "distillation", "benchmark", "权重"],
+}
+
+
+def _signature(text: str) -> tuple[set[str], set[str]]:
+    low = (text or "").lower()
+    ents = {e for e in ENTITIES if e in low}
+    topics = {name for name, words in TOPICS.items() if any(w in low for w in words)}
+    return ents, topics
+
+
+def _day_gap(a: str, b: str) -> int:
+    try:
+        return abs((datetime.strptime(a, "%Y-%m-%d") - datetime.strptime(b, "%Y-%m-%d")).days)
+    except (TypeError, ValueError):
+        return 99
+
+
+def _related(text_a: str, text_b: str) -> bool:
+    sim_t = _sim(text_a, text_b)
+    if sim_t >= 0.62:
+        return True
+    ea, ta = _signature(text_a)
+    eb, tb = _signature(text_b)
+    shared_e, shared_t = ea & eb, ta & tb
+    return bool(shared_e and shared_t and (sim_t >= 0.3 or len(shared_e) >= 2))
 
 
 def _category(text: str) -> str:
@@ -348,23 +395,31 @@ def heuristic_extract(candidates: list[dict]) -> list[dict]:
     return items
 
 
-def heuristic_groups(items: list[dict], history: list[dict]) -> list[dict]:
+def heuristic_groups(items: list[dict], history: list[dict], day: str = "") -> list[dict]:
     groups, used = [], set()
     for i, it in enumerate(items):
         if it["cid"] in used:
             continue
         used.add(it["cid"])
         members = [it]
+        text = f"{it['title_original']} {it['summary_cn']}"
         for other in items[i + 1:]:
             if other["cid"] in used:
                 continue
-            if _sim(it["title_original"], other["title_original"]) >= 0.62 or _sim(it["summary_cn"], other["summary_cn"]) >= 0.7:
+            other_text = f"{other['title_original']} {other['summary_cn']}"
+            if _related(text, other_text) or _sim(it["summary_cn"], other["summary_cn"]) >= 0.7:
                 members.append(other)
                 used.add(other["cid"])
         key = it["title_cn"][:40]
+        member_text = " ".join(f"{m['title_original']} {m['summary_cn']}" for m in members)
+        g_ents, g_topics = _signature(member_text)
         repeat, hist_id = False, ""
         for ev in history:
-            if _sim(key, ev.get("title", "") or ev.get("event_key", "")) >= 0.85:
+            targets = [ev.get("title", ""), ev.get("event_key", "")]
+            title_hit = any(t and (_sim(key, t) >= 0.85 or _sim(it["title_original"], t) >= 0.85) for t in targets)
+            h_ents, h_topics = _signature(f"{ev.get('title', '')} {ev.get('event_key', '')} {ev.get('summary', '')}")
+            sig_hit = bool(g_ents & h_ents) and bool(g_topics & h_topics) and _day_gap(day, ev.get("date", "")) <= 2
+            if title_hit or sig_hit:
                 repeat, hist_id = True, ev.get("id", "")
                 break
         groups.append({
@@ -406,7 +461,7 @@ def main() -> None:
     if local:
         print("[local mode] no LLM key: heuristic extract/cluster/heat", file=sys.stderr)
         items = heuristic_extract(candidates)
-        groups = heuristic_groups(items, history_events)
+        groups = heuristic_groups(items, history_events, args.date)
         merged = merge_groups(groups, items, args.date)
         heuristic_heat(merged)
     else:

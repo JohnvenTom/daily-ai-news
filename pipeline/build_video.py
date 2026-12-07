@@ -528,6 +528,53 @@ html, body {{ width:1146px; height:717px; overflow:hidden; background:#0d0f26; c
 """
 
 
+def build_sfx_actions(ep: dict, timing: dict) -> dict:
+    acts: list[dict] = []
+
+    def push(action: str, at_sec: float | None = None, **extra) -> None:
+        item = {"action": action, **extra}
+        if at_sec is not None:
+            item["at_sec"] = round(float(at_sec), 3)
+        acts.append(item)
+
+    push("whoosh", 0.08, duration_sec=0.7, peak_at_sec=0.35, direction="ltr",
+         gain_db=-8, label="开场标题扫入")
+    highlights = (ep["intro"].get("highlights") or [])[:3]
+    pans = [-0.28, 0.28, 0.0]
+    for i, _ in enumerate(highlights):
+        push("soft_click", 0.94 + i * 0.12, pan=pans[i], gain_db=-12, label=f"今日重点卡 {i + 1}")
+    if highlights:
+        push("select", peak_at_sec=1.42, gain_db=-9, label="开场三件事定格")
+
+    for i, tr in enumerate(timing.get("transitions", [])):
+        sid = tr["new"][3:] if tr["new"].startswith("sc-") else tr["new"]
+        cut = timing["swap"].get(sid)
+        if cut is None:
+            continue
+        push("match_cut", cut, duration_sec=0.6, direction="ltr" if i % 2 == 0 else "rtl",
+             gain_db=-7, label=f"切镜 {tr.get('type', '')}".strip())
+
+    for idx, story in enumerate(ep.get("stories", [])):
+        sid = story["scene"]
+        start = timing["swap"].get(sid)
+        if start is None:
+            continue
+        pan = -0.22 if idx % 2 == 0 else 0.22
+        push("soft_click", start + 0.24, pan=pan, gain_db=-12, label=f"{sid} 标题落位")
+        push("whoosh", start + 0.34, duration_sec=0.55, peak_at_sec=start + 0.55,
+             direction="rtl" if idx % 2 == 0 else "ltr", gain_db=-10, label=f"{sid} 视觉面板滑入")
+        offset = {"data": 0.72, "text": 0.58, "quote": 0.5}.get(story.get("layout", "text"))
+        if offset is not None:
+            push("soft_click", start + offset, pan=pan, gain_db=-12, label=f"{sid} 内容落位")
+
+    outro_start = timing["swap"].get("outro")
+    if outro_start is not None:
+        push("select", peak_at_sec=outro_start + 1.05, gain_db=-9, label="收尾定格")
+
+    actions = [a for a in acts if a.get("at_sec") is None or 0 <= a["at_sec"] <= timing["total"] - 0.05]
+    return {"duration_sec": round(timing["total"], 3), "seed": 42, "actions": actions}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", required=True)
@@ -547,6 +594,9 @@ def main() -> None:
     (out_dir / "episode.json").write_text(json.dumps(ep, ensure_ascii=False, indent=2), encoding="utf-8")
     (out_dir / "composition.html").write_text(markup, encoding="utf-8")
     (out_dir / "cover.html").write_text(cover, encoding="utf-8")
+    (out_dir / "sfx-actions.json").write_text(
+        json.dumps(build_sfx_actions(ep, timing), ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     print(f"wrote index.html + cover.html + srt + comment (total {timing['total']:.1f}s, {len(timing['order'])} scenes)")
 
 

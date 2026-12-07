@@ -1,0 +1,508 @@
+{
+  "id": "2026-12-07",
+  "series": "PIXEL AI DAILY",
+  "series_cn": "像素 AI 日报",
+  "date_cn": "12月7日",
+  "date_short": "2026.12.07",
+  "weekday": "MON",
+  "episode_no": "EP.015",
+  "intro": {
+    "scene": "intro",
+    "kicker": "DAILY BRIEF",
+    "title_lines": [
+      "像素 AI 日报",
+      "12.07"
+    ],
+    "narration": "12月7日像素 AI 日报，本期 10 条。先看三条重点，下面快速展开。",
+    "highlights": [
+      {
+        "category": "安全",
+        "title": "NSA 拟限制 AI 加密研究，要求实验室暂停相关工作",
+        "cid": "c01"
+      },
+      {
+        "category": "研究",
+        "title": "克雷研究所称黎曼猜想证明“极具历史意义”，但暂不发奖",
+        "cid": "c02"
+      },
+      {
+        "category": "商业",
+        "title": "Amodei：有投资人用“黑手党式威胁”逼 Anthropic 反对 AI 法案",
+        "cid": "c03"
+      }
+    ]
+  },
+  "stories": [
+    {
+      "scene": "s01",
+      "no": "01",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/us-intelligence-wants-new-limits-on-ai-research-that-could-one-day-help-crack-the-internets-encryption/"
+        },
+        {
+          "name": "Hacker News",
+          "link": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/"
+        }
+      ],
+      "source_count": 2,
+      "history_update": true,
+      "event_id": "2026-12-04-4dbc7f5b58",
+      "event_key": "US intelligence wants new limits on AI research that could one day help crack the internet's encryption",
+      "title_lines": [
+        "NSA 拟限制 AI 加",
+        "密研究，要求实验",
+        "室暂停相关工作"
+      ],
+      "title": "NSA 拟限制 AI 加密研究，要求实验室暂停相关工作",
+      "points": [
+        [
+          "要点",
+          "美国国安局正考虑限制 AI 辅助的密码学研究"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "美国国安局正考虑限制 AI 辅助的密码学研究，Anthropic、OpenAI 与谷歌报告相关数学方法进展异常迅速、可能帮助破解现有加密。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/krypto_synthwave.png",
+      "image": "assets/images/2026-12-07/01.jpg",
+      "icon": "lock",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s02",
+      "no": "02",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": true,
+      "event_id": "2026-12-06-d3b84be0f3",
+      "event_key": "Clay Mathematics Institute calls the Riemann proof \"a moment of enormous historic significance\" but won't pay until humans understand it",
+      "title_lines": [
+        "克雷研究所称黎曼",
+        "猜想证明“极具历史",
+        "意义”，但暂不发奖"
+      ],
+      "title": "克雷研究所称黎曼猜想证明“极具历史意义”，但暂不发奖",
+      "points": [
+        [
+          "要点",
+          "但暂缓颁发 100 万美元奖金"
+        ]
+      ],
+      "kicker": "RESEARCH",
+      "section": "研究",
+      "narration": "克雷数学研究所称 Anthropic 研究员 Levent Alpöge 的形式化黎曼猜想证明具有历史意义，但暂缓颁发 100 万美元奖金。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/riemann_synthwave.png",
+      "image": "assets/images/2026-12-07/02.jpg",
+      "icon": "eye",
+      "accent": "cyan"
+    },
+    {
+      "scene": "s03",
+      "no": "03",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "link": "https://the-decoder.com/anthropic-ceo-amodei-says-an-investor-used-mafia-style-threats-to-fight-state-safety-rules/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-ed46eeedcb",
+      "event_key": "Anthropic CEO Amodei says an investor used \"mafia-style threats\" to fight state safety rules",
+      "title_lines": [
+        "Amodei：有投资人用",
+        "“黑手党式威胁”逼",
+        "Anthropic 反对 AI 法案"
+      ],
+      "title": "Amodei：有投资人用“黑手党式威胁”逼 Anthropic 反对 AI 法案",
+      "points": [
+        [
+          "要点",
+          "Anthropic CEO Dario Amodei 称"
+        ]
+      ],
+      "kicker": "BUSINESS",
+      "section": "商业",
+      "narration": "Anthropic CEO Dario Amodei 称，2024 年一名投资人以“黑手党式”威胁施压公司彻底反对加州 SB 1047。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://the-decoder.com/wp-content/uploads/2026/12/anthropic_lobby-1-scaled.png",
+      "image": "assets/images/2026-12-07/03.jpg",
+      "icon": "coin",
+      "accent": "magenta"
+    },
+    {
+      "scene": "s04",
+      "no": "04",
+      "sources": [
+        {
+          "name": "TechCrunch AI",
+          "link": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-c79d83baac",
+      "event_key": "OpenAI moves to dismiss school shooting lawsuits after judge rejects bid to seal ChatGPT conversations",
+      "title_lines": [
+        "OpenAI 请求驳回",
+        "校园枪击诉讼，法",
+        "官已拒绝封存对话"
+      ],
+      "title": "OpenAI 请求驳回校园枪击诉讼，法官已拒绝封存对话",
+      "points": [
+        [
+          "要点",
+          "在联邦法官拒绝封存 ChatGPT 对话摘录后"
+        ],
+        [
+          "进展",
+          "OpenAI 请求驳回 Tumbler Ridge 校园枪击案相关诉讼"
+        ]
+      ],
+      "kicker": "SECURITY",
+      "section": "安全",
+      "narration": "在联邦法官拒绝封存 ChatGPT 对话摘录后，OpenAI 请求驳回 Tumbler Ridge 校园枪击案相关诉讼，否认法律责任。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "lock",
+      "accent": "lime"
+    },
+    {
+      "scene": "s05",
+      "no": "05",
+      "sources": [
+        {
+          "name": "MIT Tech Review",
+          "link": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/"
+        },
+        {
+          "name": "MIT Tech Review",
+          "link": "https://www.technologyreview.com/2026/12/07/1151275/the-download-openai-chief-scientist-ai-slowdown/"
+        }
+      ],
+      "source_count": 2,
+      "history_update": false,
+      "event_id": "2026-12-07-e6e6d73e49",
+      "event_key": "OpenAI’s chief scientist: “We must establish a stopping point”",
+      "title_lines": [
+        "OpenAI 首席科学",
+        "家：必须为 AI 发",
+        "展设定“停止点”"
+      ],
+      "title": "OpenAI 首席科学家：必须为 AI 发展设定“停止点”",
+      "points": [
+        [
+          "要点",
+          "OpenAI 首席科学家 Jakub Pachocki 表示"
+        ],
+        [
+          "进展",
+          "他最担心 AI 进入军备竞赛"
+        ]
+      ],
+      "kicker": "RESEARCH",
+      "section": "研究",
+      "narration": "OpenAI 首席科学家 Jakub Pachocki 表示，他最担心 AI 进入军备竞赛，认为不受约束的发展可能带来危险系统。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "eye",
+      "accent": "orange"
+    },
+    {
+      "scene": "s06",
+      "no": "06",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/038/291.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-0bcfc1f93f",
+      "event_key": "CoreWeave 拟以每股 60 美元组合价发行股票及认股权证，计划募资约 30 亿美元",
+      "title_lines": [
+        "CoreWeave 拟募",
+        "资约 30 亿美元，发",
+        "行股票与认股权证"
+      ],
+      "title": "CoreWeave 拟募资约 30 亿美元，发行股票与认股权证",
+      "points": [
+        [
+          "要点",
+          "AI 云服务商 CoreWeave 向 SEC 提交文件"
+        ]
+      ],
+      "kicker": "CAPITAL",
+      "section": "资本",
+      "narration": "AI 云服务商 CoreWeave 向 SEC 提交文件，计划发行 700 万股 A 类普通股及认股权证，合计涉及 9300 万股。",
+      "layout": "data",
+      "stat": {
+        "value": "30 亿",
+        "label": "计划募资（美元）",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "coin",
+      "accent": "purple"
+    },
+    {
+      "scene": "s07",
+      "no": "07",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/038/300.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-844a705cb8",
+      "event_key": "哈佛研究：美国仅 2.9% 消费者为 AI 付费，OpenAI ChatGPT、谷歌 Gemini 等一年留存率暴跌超 5 成",
+      "title_lines": [
+        "哈佛研究：仅 2.9%",
+        "美国消费者为 AI 付",
+        "费，年留存最高 45%"
+      ],
+      "title": "哈佛研究：仅 2.9% 美国消费者为 AI 付费，年留存最高 45%",
+      "points": [
+        [
+          "要点",
+          "哈佛商学院基于 1.74 亿美国消费者、1140 亿笔交易的研究显示"
+        ]
+      ],
+      "kicker": "BUSINESS",
+      "section": "商业",
+      "narration": "哈佛商学院基于 1.74 亿美国消费者、1140 亿笔交易的研究显示，截至 2026 年 4 月仅 2.9% 持卡人为 AI 服务付费。",
+      "layout": "data",
+      "stat": {
+        "value": "2.9%",
+        "label": "美国 AI 付费渗透率",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/3914726c-f05f-4e31-b15f-f0243e54bf96.png",
+      "image": "",
+      "icon": "coin",
+      "accent": "red"
+    },
+    {
+      "scene": "s08",
+      "no": "08",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/038/289.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-efac87b242",
+      "event_key": "SQLite 已发布最后一个纯人工编写版本，项目将引入 AI 协作",
+      "title_lines": [
+        "SQLite 发布最后",
+        "一个纯人工编写版",
+        "本，开发将引入 AI"
+      ],
+      "title": "SQLite 发布最后一个纯人工编写版本，开发将引入 AI",
+      "points": [
+        [
+          "要点",
+          "SQLite 作者 Richard Hipp 表示"
+        ],
+        [
+          "进展",
+          "2026 年 10 月发布的 3.54.1 是最后一个纯人类编写的版本"
+        ]
+      ],
+      "kicker": "OPEN SOURCE",
+      "section": "开源",
+      "narration": "SQLite 作者 Richard Hipp 表示，2026 年 10 月发布的 3.54.1 是最后一个纯人类编写的版本。",
+      "layout": "text",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "rocket",
+      "accent": "blue"
+    },
+    {
+      "scene": "s09",
+      "no": "09",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/038/297.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-f423c0fe08",
+      "event_key": "华为计算：让生成快于播放，Atlas 150 加速 MiniMax-H3 实现端到端实时率 < 1",
+      "title_lines": [
+        "华为 8 卡 Atlas 150",
+        "跑 MiniMax-H3，",
+        "生成快于播放"
+      ],
+      "title": "华为 8 卡 Atlas 150 跑 MiniMax-H3，生成快于播放",
+      "points": [
+        [
+          "要点",
+          "在 1344×768、24FPS 下 5 秒视频生成仅需 4.379 秒"
+        ]
+      ],
+      "kicker": "CHIP",
+      "section": "芯片",
+      "narration": "华为用 8 张 Atlas 150（昇腾 950PR）加速卡运行 MiniMax-H3 文生音视频。",
+      "layout": "data",
+      "stat": {
+        "value": "4.379s",
+        "label": "生成 5 秒视频",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "",
+      "image": "",
+      "icon": "chip",
+      "accent": "yellow"
+    },
+    {
+      "scene": "s10",
+      "no": "10",
+      "sources": [
+        {
+          "name": "IT之家",
+          "link": "https://www.ithome.com/1/038/299.htm"
+        }
+      ],
+      "source_count": 1,
+      "history_update": false,
+      "event_id": "2026-12-07-d637572af1",
+      "event_key": "Meta 旗下 AI 智能体应用 Muse 登陆欧盟地区 App Store",
+      "title_lines": [
+        "Meta 的 AI 智能",
+        "体应用 Muse 登陆",
+        "欧盟 App Store"
+      ],
+      "title": "Meta 的 AI 智能体应用 Muse 登陆欧盟 App Store",
+      "points": [
+        [
+          "要点",
+          "Meta 旗下 Muse AI 智能体应用已登陆欧盟地区 App Store"
+        ]
+      ],
+      "kicker": "PRODUCT",
+      "section": "产品",
+      "narration": "Meta 旗下 Muse AI 智能体应用已登陆欧盟地区 App Store，Muse 今年 9 月在美国上线、11 月进入英国。",
+      "layout": "image",
+      "stat": {
+        "value": "",
+        "label": "",
+        "bars": []
+      },
+      "quote": {
+        "text": "",
+        "who": ""
+      },
+      "image_url": "https://img.ithome.com/newsuploadfiles/2026/12/13eb62d5-6192-4cfb-a2b5-5e935485e03b.png",
+      "image": "assets/images/2026-12-07/10.jpg",
+      "icon": "phone",
+      "accent": "cyan"
+    }
+  ],
+  "outro": {
+    "scene": "outro",
+    "kicker": "TOMORROW 19:00",
+    "title_lines": [
+      "明晚七点",
+      "继续把 AI 世界看明白"
+    ],
+    "narration": "以上就是今天的像素 AI 日报。明晚七点见。",
+    "source_line": "SOURCE // Hacker News · IT之家 · MIT Tech Review · TechCrunch AI · The Decoder"
+  },
+  "publish": {
+    "title": "AI日报 12月7日｜NSA 拟限制 AI 加密研究，要求实验室暂停相 等 10 条",
+    "summary": "美国国安局正考虑限制 AI 辅助的密码学研究，Anthropic、OpenAI 与谷歌报告相关数学方法进展异常迅速、可能；克雷数学研究所称 Anthropic 研究员 Levent Alpöge 的形式化黎曼猜想证明具有历史意义，但暂缓颁发 ；Anthropic CEO Dario Amodei 称，2024 年一名投资人以“黑手党式”威胁施压公司彻底反对加州 ",
+    "tags": [
+      "AI",
+      "人工智能",
+      "大模型",
+      "AI日报",
+      "科技"
+    ]
+  }
+}

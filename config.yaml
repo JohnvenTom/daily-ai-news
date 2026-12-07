@@ -31,14 +31,18 @@ content:
   history_days: 14
   score_batch_size: 18
   max_candidates_for_review: 200
+  auto_curate_count: 10
+  auto_curate_per_category: 2
+  narration_max_chars: 70
   categories: [模型, 产品, 开源, 商业, 安全, 研究, 资本, 工业, 医疗, 芯片]
 
 video:
   voice: zh-CN-XiaoxiaoNeural
   voice_en: en-US-AriaNeural
-  rate: "+8%"
+  rate: "+30%"
   fps: 30
   bgm_volume: 0.1
+  sfx: true
 
 publish:
   bilibili:
